@@ -36,7 +36,8 @@
           "cost_usd": 0.0,
           "output_tail": "======================================================================\nERROR: hidden_tests.test_leap_year (unittest.loader._FailedTest.hidden_tests.test_leap_year)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_leap_year\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_leap_year.py\", line 3, in <module>\n    from solution.dates import is_leap_year\nModuleNotFoundError: No module named 'solution.dates'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T02",
@@ -52,7 +53,8 @@
           "cost_usd": 0.0,
           "output_tail": "======================================================================\nERROR: hidden_tests.test_slugify (unittest.loader._FailedTest.hidden_tests.test_slugify)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_slugify\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_slugify.py\", line 3, in <module>\n    from solution.text import slugify\nModuleNotFoundError: No module named 'solution.text'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T03",
@@ -68,7 +70,8 @@
           "cost_usd": 0.0,
           "output_tail": "======================================================================\nERROR: hidden_tests.test_chunk (unittest.loader._FailedTest.hidden_tests.test_chunk)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_chunk\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_chunk.py\", line 3, in <module>\n    from solution.lists import chunk\nModuleNotFoundError: No module named 'solution.lists'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T04",
@@ -84,7 +87,8 @@
           "cost_usd": 0.0,
           "output_tail": "======================================================================\nERROR: hidden_tests.test_flatten (unittest.loader._FailedTest.hidden_tests.test_flatten)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_flatten\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_flatten.py\", line 3, in <module>\n    from solution.nested import flatten\nModuleNotFoundError: No module named 'solution.nested'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T05",
@@ -98,9 +102,10 @@
           "files": [],
           "passed": false,
           "cost_usd": 0.0,
-          "output_tail": "======================================================================\nERROR: hidden_tests.test_roman_to_int (unittest.loader._FailedTest.hidden_tests.test_roman_to_int)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_roman_to_int\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_roman_to_int.py\", line 3, in <module>\n    from solution.roman import roman_to_int\nModuleNotFoundError: No module named 'solution.roman'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (errors=1)\n"
+          "output_tail": "======================================================================\nERROR: hidden_tests.test_roman_to_int (unittest.loader._FailedTest.hidden_tests.test_roman_to_int)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_roman_to_int\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_roman_to_int.py\", line 3, in <module>\n    from solution.roman import roman_to_int\nModuleNotFoundError: No module named 'solution.roman'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T06",
@@ -116,7 +121,8 @@
           "cost_usd": 0.0,
           "output_tail": "======================================================================\nERROR: hidden_tests.test_int_to_roman (unittest.loader._FailedTest.hidden_tests.test_int_to_roman)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_int_to_roman\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_int_to_roman.py\", line 3, in <module>\n    from solution.roman_numerals import int_to_roman\nModuleNotFoundError: No module named 'solution.roman_numerals'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T07",
@@ -130,9 +136,10 @@
           "files": [],
           "passed": false,
           "cost_usd": 0.0,
-          "output_tail": "======================================================================\nERROR: hidden_tests.test_median (unittest.loader._FailedTest.hidden_tests.test_median)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_median\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_median.py\", line 3, in <module>\n    from solution.stats import median\nModuleNotFoundError: No module named 'solution.stats'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (errors=1)\n"
+          "output_tail": "======================================================================\nERROR: hidden_tests.test_median (unittest.loader._FailedTest.hidden_tests.test_median)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_median\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_median.py\", line 3, in <module>\n    from solution.stats import median\nModuleNotFoundError: No module named 'solution.stats'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T08",
@@ -148,7 +155,8 @@
           "cost_usd": 0.0,
           "output_tail": "======================================================================\nERROR: hidden_tests.test_average_present (unittest.loader._FailedTest.hidden_tests.test_average_present)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_average_present\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_average_present.py\", line 3, in <module>\n    from solution.averages import average_present\nModuleNotFoundError: No module named 'solution.averages'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T09",
@@ -164,7 +172,8 @@
           "cost_usd": 0.0,
           "output_tail": "======================================================================\nERROR: hidden_tests.test_clamp (unittest.loader._FailedTest.hidden_tests.test_clamp)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_clamp\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_clamp.py\", line 3, in <module>\n    from solution.numbers import clamp\nModuleNotFoundError: No module named 'solution.numbers'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T10",
@@ -180,7 +189,8 @@
           "cost_usd": 0.0,
           "output_tail": "======================================================================\nERROR: hidden_tests.test_word_count (unittest.loader._FailedTest.hidden_tests.test_word_count)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_word_count\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_word_count.py\", line 3, in <module>\n    from solution.counting import word_count\nModuleNotFoundError: No module named 'solution.counting'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T11",
@@ -196,7 +206,8 @@
           "cost_usd": 0.0,
           "output_tail": "======================================================================\nERROR: hidden_tests.test_dedupe (unittest.loader._FailedTest.hidden_tests.test_dedupe)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_dedupe\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_dedupe.py\", line 3, in <module>\n    from solution.dedupe import dedupe_keep_order\nModuleNotFoundError: No module named 'solution.dedupe'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T12",
@@ -210,9 +221,10 @@
           "files": [],
           "passed": false,
           "cost_usd": 0.0,
-          "output_tail": "======================================================================\nERROR: hidden_tests.test_is_palindrome (unittest.loader._FailedTest.hidden_tests.test_is_palindrome)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_is_palindrome\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_is_palindrome.py\", line 3, in <module>\n    from solution.palindromes import is_palindrome\nModuleNotFoundError: No module named 'solution.palindromes'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
+          "output_tail": "======================================================================\nERROR: hidden_tests.test_is_palindrome (unittest.loader._FailedTest.hidden_tests.test_is_palindrome)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_is_palindrome\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_is_palindrome.py\", line 3, in <module>\n    from solution.palindromes import is_palindrome\nModuleNotFoundError: No module named 'solution.palindromes'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T13",
@@ -228,7 +240,8 @@
           "cost_usd": 0.0,
           "output_tail": "======================================================================\nERROR: hidden_tests.test_caesar (unittest.loader._FailedTest.hidden_tests.test_caesar)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_caesar\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_caesar.py\", line 3, in <module>\n    from solution.ciphers import caesar_encrypt\nModuleNotFoundError: No module named 'solution.ciphers'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T14",
@@ -244,7 +257,8 @@
           "cost_usd": 0.0,
           "output_tail": "======================================================================\nERROR: hidden_tests.test_run_length_encode (unittest.loader._FailedTest.hidden_tests.test_run_length_encode)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_run_length_encode\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_run_length_encode.py\", line 3, in <module>\n    from solution.rle import run_length_encode\nModuleNotFoundError: No module named 'solution.rle'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T15",
@@ -260,7 +274,8 @@
           "cost_usd": 0.0,
           "output_tail": "======================================================================\nERROR: hidden_tests.test_run_length_decode (unittest.loader._FailedTest.hidden_tests.test_run_length_decode)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_run_length_decode\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_run_length_decode.py\", line 3, in <module>\n    from solution.rle_decode import run_length_decode\nModuleNotFoundError: No module named 'solution.rle_decode'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T16",
@@ -274,9 +289,10 @@
           "files": [],
           "passed": false,
           "cost_usd": 0.0,
-          "output_tail": "======================================================================\nERROR: hidden_tests.test_parse_duration (unittest.loader._FailedTest.hidden_tests.test_parse_duration)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_parse_duration\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_parse_duration.py\", line 3, in <module>\n    from solution.durations import parse_duration\nModuleNotFoundError: No module named 'solution.durations'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (errors=1)\n"
+          "output_tail": "======================================================================\nERROR: hidden_tests.test_parse_duration (unittest.loader._FailedTest.hidden_tests.test_parse_duration)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_parse_duration\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_parse_duration.py\", line 3, in <module>\n    from solution.durations import parse_duration\nModuleNotFoundError: No module named 'solution.durations'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T17",
@@ -290,9 +306,10 @@
           "files": [],
           "passed": false,
           "cost_usd": 0.0,
-          "output_tail": "======================================================================\nERROR: hidden_tests.test_format_bytes (unittest.loader._FailedTest.hidden_tests.test_format_bytes)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_format_bytes\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_format_bytes.py\", line 3, in <module>\n    from solution.formatting import format_bytes\nModuleNotFoundError: No module named 'solution.formatting'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (errors=1)\n"
+          "output_tail": "======================================================================\nERROR: hidden_tests.test_format_bytes (unittest.loader._FailedTest.hidden_tests.test_format_bytes)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_format_bytes\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_format_bytes.py\", line 3, in <module>\n    from solution.formatting import format_bytes\nModuleNotFoundError: No module named 'solution.formatting'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T18",
@@ -308,7 +325,8 @@
           "cost_usd": 0.0,
           "output_tail": "======================================================================\nERROR: hidden_tests.test_normalize_whitespace (unittest.loader._FailedTest.hidden_tests.test_normalize_whitespace)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_normalize_whitespace\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_normalize_whitespace.py\", line 3, in <module>\n    from solution.whitespace import normalize_whitespace\nModuleNotFoundError: No module named 'solution.whitespace'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T19",
@@ -322,9 +340,10 @@
           "files": [],
           "passed": false,
           "cost_usd": 0.0,
-          "output_tail": "======================================================================\nERROR: hidden_tests.test_parse_csv_line (unittest.loader._FailedTest.hidden_tests.test_parse_csv_line)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_parse_csv_line\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_parse_csv_line.py\", line 3, in <module>\n    from solution.csv_split import parse_csv_line\nModuleNotFoundError: No module named 'solution.csv_split'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
+          "output_tail": "======================================================================\nERROR: hidden_tests.test_parse_csv_line (unittest.loader._FailedTest.hidden_tests.test_parse_csv_line)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_parse_csv_line\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_parse_csv_line.py\", line 3, in <module>\n    from solution.csv_split import parse_csv_line\nModuleNotFoundError: No module named 'solution.csv_split'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T20",
@@ -340,7 +359,8 @@
           "cost_usd": 0.0,
           "output_tail": "======================================================================\nERROR: hidden_tests.test_merge_sorted (unittest.loader._FailedTest.hidden_tests.test_merge_sorted)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_merge_sorted\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_merge_sorted.py\", line 3, in <module>\n    from solution.merging import merge_sorted\nModuleNotFoundError: No module named 'solution.merging'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T21",
@@ -356,7 +376,8 @@
           "cost_usd": 0.0,
           "output_tail": "======================================================================\nERROR: hidden_tests.test_binary_search (unittest.loader._FailedTest.hidden_tests.test_binary_search)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_binary_search\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_binary_search.py\", line 3, in <module>\n    from solution.search import binary_search\nModuleNotFoundError: No module named 'solution.search'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T22",
@@ -372,7 +393,8 @@
           "cost_usd": 0.0,
           "output_tail": "======================================================================\nERROR: hidden_tests.test_fibonacci (unittest.loader._FailedTest.hidden_tests.test_fibonacci)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_fibonacci\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_fibonacci.py\", line 3, in <module>\n    from solution.sequences import fibonacci\nModuleNotFoundError: No module named 'solution.sequences'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T23",
@@ -388,7 +410,8 @@
           "cost_usd": 0.0,
           "output_tail": "======================================================================\nERROR: hidden_tests.test_is_prime (unittest.loader._FailedTest.hidden_tests.test_is_prime)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_is_prime\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_is_prime.py\", line 3, in <module>\n    from solution.primes import is_prime\nModuleNotFoundError: No module named 'solution.primes'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T24",
@@ -404,7 +427,8 @@
           "cost_usd": 0.0,
           "output_tail": "======================================================================\nERROR: hidden_tests.test_gcd_of_all (unittest.loader._FailedTest.hidden_tests.test_gcd_of_all)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_gcd_of_all\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_gcd_of_all.py\", line 3, in <module>\n    from solution.gcd_tools import gcd_of_all\nModuleNotFoundError: No module named 'solution.gcd_tools'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T25",
@@ -420,7 +444,8 @@
           "cost_usd": 0.0,
           "output_tail": "======================================================================\nERROR: hidden_tests.test_snake_to_camel (unittest.loader._FailedTest.hidden_tests.test_snake_to_camel)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_snake_to_camel\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_snake_to_camel.py\", line 3, in <module>\n    from solution.casing import snake_to_camel\nModuleNotFoundError: No module named 'solution.casing'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T26",
@@ -434,9 +459,10 @@
           "files": [],
           "passed": false,
           "cost_usd": 0.0,
-          "output_tail": "======================================================================\nERROR: hidden_tests.test_camel_to_snake (unittest.loader._FailedTest.hidden_tests.test_camel_to_snake)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_camel_to_snake\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_camel_to_snake.py\", line 3, in <module>\n    from solution.camel import camel_to_snake\nModuleNotFoundError: No module named 'solution.camel'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (errors=1)\n"
+          "output_tail": "======================================================================\nERROR: hidden_tests.test_camel_to_snake (unittest.loader._FailedTest.hidden_tests.test_camel_to_snake)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_camel_to_snake\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_camel_to_snake.py\", line 3, in <module>\n    from solution.camel import camel_to_snake\nModuleNotFoundError: No module named 'solution.camel'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T27",
@@ -452,7 +478,8 @@
           "cost_usd": 0.0,
           "output_tail": "======================================================================\nERROR: hidden_tests.test_luhn_valid (unittest.loader._FailedTest.hidden_tests.test_luhn_valid)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_luhn_valid\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_luhn_valid.py\", line 3, in <module>\n    from solution.luhn import luhn_valid\nModuleNotFoundError: No module named 'solution.luhn'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T28",
@@ -468,7 +495,8 @@
           "cost_usd": 0.0,
           "output_tail": "======================================================================\nERROR: hidden_tests.test_convert_temperature (unittest.loader._FailedTest.hidden_tests.test_convert_temperature)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_convert_temperature\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_convert_temperature.py\", line 3, in <module>\n    from solution.convert import convert_temperature\nModuleNotFoundError: No module named 'solution.convert'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T29",
@@ -484,7 +512,8 @@
           "cost_usd": 0.0,
           "output_tail": "======================================================================\nERROR: hidden_tests.test_min_stack (unittest.loader._FailedTest.hidden_tests.test_min_stack)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_min_stack\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_min_stack.py\", line 3, in <module>\n    from solution.stack import MinStack\nModuleNotFoundError: No module named 'solution.stack'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T30",
@@ -500,7 +529,8 @@
           "cost_usd": 0.0,
           "output_tail": "======================================================================\nERROR: hidden_tests.test_lru_cache (unittest.loader._FailedTest.hidden_tests.test_lru_cache)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_lru_cache\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_lru_cache.py\", line 3, in <module>\n    from solution.lru import LRUCache\nModuleNotFoundError: No module named 'solution.lru'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T31",
@@ -514,9 +544,10 @@
           "files": [],
           "passed": false,
           "cost_usd": 0.0,
-          "output_tail": "======================================================================\nERROR: hidden_tests.test_deep_get (unittest.loader._FailedTest.hidden_tests.test_deep_get)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_deep_get\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_deep_get.py\", line 3, in <module>\n    from solution.deep import deep_get\nModuleNotFoundError: No module named 'solution.deep'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
+          "output_tail": "======================================================================\nERROR: hidden_tests.test_deep_get (unittest.loader._FailedTest.hidden_tests.test_deep_get)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_deep_get\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_deep_get.py\", line 3, in <module>\n    from solution.deep import deep_get\nModuleNotFoundError: No module named 'solution.deep'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T32",
@@ -530,9 +561,10 @@
           "files": [],
           "passed": false,
           "cost_usd": 0.0,
-          "output_tail": "======================================================================\nERROR: hidden_tests.test_deep_merge (unittest.loader._FailedTest.hidden_tests.test_deep_merge)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_deep_merge\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_deep_merge.py\", line 3, in <module>\n    from solution.merge import deep_merge\nModuleNotFoundError: No module named 'solution.merge'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (errors=1)\n"
+          "output_tail": "======================================================================\nERROR: hidden_tests.test_deep_merge (unittest.loader._FailedTest.hidden_tests.test_deep_merge)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_deep_merge\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_deep_merge.py\", line 3, in <module>\n    from solution.merge import deep_merge\nModuleNotFoundError: No module named 'solution.merge'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T33",
@@ -546,9 +578,10 @@
           "files": [],
           "passed": false,
           "cost_usd": 0.0,
-          "output_tail": "======================================================================\nERROR: hidden_tests.test_is_valid_username (unittest.loader._FailedTest.hidden_tests.test_is_valid_username)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_is_valid_username\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_is_valid_username.py\", line 3, in <module>\n    from solution.usernames import is_valid_username\nModuleNotFoundError: No module named 'solution.usernames'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (errors=1)\n"
+          "output_tail": "======================================================================\nERROR: hidden_tests.test_is_valid_username (unittest.loader._FailedTest.hidden_tests.test_is_valid_username)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_is_valid_username\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_is_valid_username.py\", line 3, in <module>\n    from solution.usernames import is_valid_username\nModuleNotFoundError: No module named 'solution.usernames'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T34",
@@ -564,7 +597,8 @@
           "cost_usd": 0.0,
           "output_tail": "======================================================================\nERROR: hidden_tests.test_password_strength (unittest.loader._FailedTest.hidden_tests.test_password_strength)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_password_strength\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_password_strength.py\", line 3, in <module>\n    from solution.passwords import password_strength\nModuleNotFoundError: No module named 'solution.passwords'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T35",
@@ -580,7 +614,8 @@
           "cost_usd": 0.0,
           "output_tail": "======================================================================\nERROR: hidden_tests.test_days_between (unittest.loader._FailedTest.hidden_tests.test_days_between)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_days_between\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_days_between.py\", line 3, in <module>\n    from solution.day_count import days_between\nModuleNotFoundError: No module named 'solution.day_count'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T36",
@@ -596,7 +631,8 @@
           "cost_usd": 0.0,
           "output_tail": "======================================================================\nERROR: hidden_tests.test_top_k_words (unittest.loader._FailedTest.hidden_tests.test_top_k_words)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_top_k_words\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_top_k_words.py\", line 3, in <module>\n    from solution.ranking import top_k_words\nModuleNotFoundError: No module named 'solution.ranking'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T37",
@@ -610,9 +646,10 @@
           "files": [],
           "passed": false,
           "cost_usd": 0.0,
-          "output_tail": "======================================================================\nERROR: hidden_tests.test_transpose (unittest.loader._FailedTest.hidden_tests.test_transpose)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_transpose\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_transpose.py\", line 3, in <module>\n    from solution.matrices import transpose\nModuleNotFoundError: No module named 'solution.matrices'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
+          "output_tail": "======================================================================\nERROR: hidden_tests.test_transpose (unittest.loader._FailedTest.hidden_tests.test_transpose)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_transpose\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_transpose.py\", line 3, in <module>\n    from solution.matrices import transpose\nModuleNotFoundError: No module named 'solution.matrices'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T38",
@@ -626,9 +663,10 @@
           "files": [],
           "passed": false,
           "cost_usd": 0.0,
-          "output_tail": "======================================================================\nERROR: hidden_tests.test_digital_root (unittest.loader._FailedTest.hidden_tests.test_digital_root)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_digital_root\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_digital_root.py\", line 3, in <module>\n    from solution.digits import digital_root\nModuleNotFoundError: No module named 'solution.digits'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (errors=1)\n"
+          "output_tail": "======================================================================\nERROR: hidden_tests.test_digital_root (unittest.loader._FailedTest.hidden_tests.test_digital_root)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_digital_root\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_digital_root.py\", line 3, in <module>\n    from solution.digits import digital_root\nModuleNotFoundError: No module named 'solution.digits'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T39",
@@ -644,7 +682,8 @@
           "cost_usd": 0.0,
           "output_tail": "======================================================================\nERROR: hidden_tests.test_parse_kv (unittest.loader._FailedTest.hidden_tests.test_parse_kv)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_parse_kv\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_parse_kv.py\", line 3, in <module>\n    from solution.kv import parse_kv\nModuleNotFoundError: No module named 'solution.kv'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     },
     {
       "task_id": "T40",
@@ -658,9 +697,10 @@
           "files": [],
           "passed": false,
           "cost_usd": 0.0,
-          "output_tail": "======================================================================\nERROR: hidden_tests.test_account (unittest.loader._FailedTest.hidden_tests.test_account)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_account\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_account.py\", line 3, in <module>\n    from solution.account import Account\nModuleNotFoundError: No module named 'solution.account'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (errors=1)\n"
+          "output_tail": "======================================================================\nERROR: hidden_tests.test_account (unittest.loader._FailedTest.hidden_tests.test_account)\n----------------------------------------------------------------------\nImportError: Failed to import test module: hidden_tests.test_account\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/work/hidden_tests/test_account.py\", line 3, in <module>\n    from solution.account import Account\nModuleNotFoundError: No module named 'solution.account'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
         }
-      ]
+      ],
+      "final_plan": ""
     }
   ]
 }

@@ -233,5 +233,26 @@ class DockerProbeTests(unittest.TestCase):
         self.assertTrue(result.passed, result.rounds[-1].output_tail if result.rounds else "")
 
 
+LOOP_TESTS = (
+    "import unittest\n\n\n"
+    "class LoopProbe(unittest.TestCase):\n"
+    "    def test_spins_forever(self):\n"
+    "        while True:\n"
+    "            pass\n"
+)
+
+
+@unittest.skipUnless(os.environ.get("HARNESS_DOCKER") == "1", "set HARNESS_DOCKER=1 to run containers")
+class DockerTimeoutTests(unittest.TestCase):
+    def test_looping_program_is_stopped_at_the_timeout(self) -> None:
+        loop_task = Task(task_id="loop", prompt="timeout probe", hidden_tests={"test_loop.py": LOOP_TESTS})
+        model = RecordedModel({"loop": [{"files": {"placeholder.py": "X = 1\n"}}]})
+
+        result = run_task(loop_task, model, DockerSandbox(), max_rounds=1, timeout_s=8)
+
+        self.assertFalse(result.passed)
+        self.assertEqual(result.rounds[0].output_tail, "timed out")
+
+
 if __name__ == "__main__":
     unittest.main()

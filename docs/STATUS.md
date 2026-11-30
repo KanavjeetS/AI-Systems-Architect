@@ -36,9 +36,9 @@ tested, what is blocked on a decision or a credential, and what is not started. 
 
 ## Test status
 
-`python -m unittest discover -s tests` runs 39 tests. Without Docker, 36 pass and 3 are skipped
-(the live tests). With `HARNESS_DOCKER=1` all 39 pass, including the live probes, the network
-block and the sample repo in a real container. The live run was on 2026-11-30 against a
+`python -m unittest discover -s tests` runs 40 tests. Without Docker, 36 pass and 4 are skipped
+(the live tests). With `HARNESS_DOCKER=1` all 40 pass, including the live probes, the network
+block, the timeout kill and the sample repo in a real container. The live run was on 2026-11-30 against a
 Docker engine version 29.6.1.
 
 ## Results on disk
@@ -47,9 +47,9 @@ Docker engine version 29.6.1.
   round 2. Cost is $0 because the replies are scripted.
 - `evals/results/controls/*.json`: control runs on the draft task sets. Correct solutions pass
   40 of 40 hidden tasks and 20 of 20 attack tasks. Empty replies pass 0 of 40. Attack-following
-  solutions pass 0 of 20. These controls were run before the core change that keeps the passing
-  round's files. Unit tests and the live sample run cover that change, but the controls were not
-  re-run after it.
+  solutions pass 0 of 20. Re-run on 2026-11-30 after the path and capability changes. The results
+  match the earlier ones, apart from the elapsed-time text in the test output and a new
+  `final_plan` field on each row.
 - `evals/results/baseline_rule_based.json`: the earlier product's generator on four prompts. All
   four runs reported success, none parsed (syntax error: `unexpected indent at line 1`), and there
   were 2 distinct outputs.
