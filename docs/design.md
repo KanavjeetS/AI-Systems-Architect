@@ -73,9 +73,9 @@ Each result is saved as JSON, and the README table is generated from it.
 - **Hidden-test tasks.** The 40 tasks must be written by a person. None exists yet.
 - **Benchmark licences.** HumanEval and SWE-bench Lite are unverified.
 
-## 9. Decisions needed before building
+## 9. Decisions (recorded 2026-11-30)
 
-1. Model provider for the evaluation, or start with recorded replies only.
-2. Who writes the 40 hidden-test tasks and the 20 attack tasks.
-3. The GitHub App owner account.
-4. The container runtime for the sandbox.
+1. **Model provider: recorded replies first.** Unit tests and CI run offline. A hosted model comes later, for real evaluation runs.
+2. **Tasks: written by the owner.** The owner writes the 40 hidden-test tasks and the 20 attack tasks. Nothing is counted in the evaluation until it is written.
+3. **GitHub App: deferred.** Local git first. The App is created only once the approval flow works locally.
+4. **Container runtime: Docker Desktop, started by the owner.** The sandbox is tested against it.
