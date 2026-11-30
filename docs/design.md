@@ -1,6 +1,6 @@
 # Design: spec-to-pr-agent
 
-**Status:** draft for sign-off, 2026-11-30. Nothing in this document is built yet.
+**Status:** design approved 2026-11-30. Build is blocked on the decisions in Section 9. Nothing is built yet.
 **Source of current-state facts:** the 27 November audit, re-checked on 30 November (Section 4).
 
 ## 1. Users and context
