@@ -10,6 +10,8 @@
 
 ---
 
+> **Status (2026-11-30): rebuild in progress.** The text below describes an earlier version and is not an engineering claim. The spec-to-pr-agent harness lives in `harness/`. What is built, tested, and blocked is in [docs/STATUS.md](docs/STATUS.md).
+
 ## 🧬 Overview
 
 **SYNAPSE-X** is a self-organizing, hierarchical multi-agent system designed to autonomously architect, build, and deploy software systems. Unlike traditional linear pipelines, SYNAPSE-X operates as a living digital organism — spawning specialized child agents (Dev, DevOps, QA) on demand, healing its own code defects via a Doctor Agent, and visualizing its cognitive process in real-time.

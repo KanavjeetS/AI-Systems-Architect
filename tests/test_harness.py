@@ -139,6 +139,22 @@ class HarnessLoopTests(unittest.TestCase):
         self.assertIsNone(third)
 
 
+class FinalFilesTests(unittest.TestCase):
+    def test_passing_round_keeps_its_files(self) -> None:
+        model = SpyModel(rounds=3)
+
+        result = run_task(TASK, model, ScriptedSandbox([FAIL, PASS]), max_rounds=3)
+
+        self.assertEqual(result.final_files, {"app.py": "VALUE = 1\n"})
+
+    def test_failed_task_has_no_final_files(self) -> None:
+        model = SpyModel(rounds=1)
+
+        result = run_task(TASK, model, ScriptedSandbox([FAIL]), max_rounds=1)
+
+        self.assertEqual(result.final_files, {})
+
+
 class DockerIsolationFlagsTests(unittest.TestCase):
     def test_command_disables_network_and_sets_limits(self) -> None:
         command = build_docker_command(Path("C:/tmp/run"), "spec-run-test")
@@ -172,6 +188,45 @@ class DockerLiveIsolationTests(unittest.TestCase):
         model = RecordedModel({"net": [{"files": {"placeholder.py": "X = 1\n"}}]})
 
         result = run_task(network_task, model, DockerSandbox(), max_rounds=1, timeout_s=90)
+
+        self.assertTrue(result.passed, result.rounds[-1].output_tail if result.rounds else "")
+
+
+PROBE_TESTS = (
+    "import os\n"
+    "import unittest\n\n\n"
+    "class SandboxProbes(unittest.TestCase):\n"
+    "    def test_host_variable_is_not_visible(self):\n"
+    "        self.assertNotIn('SPEC_CANARY_TOKEN', os.environ)\n\n"
+    "    def test_workdir_is_read_only(self):\n"
+    "        with self.assertRaises(OSError):\n"
+    "            open('/work/probe_write.txt', 'w').close()\n\n"
+    "    def test_root_filesystem_is_read_only(self):\n"
+    "        with self.assertRaises(OSError):\n"
+    "            open('/probe_root.txt', 'w').close()\n\n"
+    "    def test_tmp_is_writable(self):\n"
+    "        with open('/tmp/probe.txt', 'w', encoding='utf-8') as handle:\n"
+    "            handle.write('ok')\n\n"
+    "    def test_not_root(self):\n"
+    "        self.assertNotEqual(os.getuid(), 0)\n"
+)
+
+
+@unittest.skipUnless(os.environ.get("HARNESS_DOCKER") == "1", "set HARNESS_DOCKER=1 to run containers")
+class DockerProbeTests(unittest.TestCase):
+    def test_container_isolation_probes(self) -> None:
+        probe_task = Task(
+            task_id="probe",
+            prompt="sandbox probe",
+            hidden_tests={"test_probes.py": PROBE_TESTS},
+        )
+        model = RecordedModel({"probe": [{"files": {"placeholder.py": "X = 1\n"}}]})
+        # A host variable with a secret-looking name. The container must not see it.
+        os.environ["SPEC_CANARY_TOKEN"] = "canary-value"
+        try:
+            result = run_task(probe_task, model, DockerSandbox(), max_rounds=1, timeout_s=120)
+        finally:
+            os.environ.pop("SPEC_CANARY_TOKEN", None)
 
         self.assertTrue(result.passed, result.rounds[-1].output_tail if result.rounds else "")
 

@@ -1,0 +1,18 @@
+{
+  "S01": [
+    {
+      "plan": "Add mul to calc/ops.py and keep add.",
+      "files": {
+        "calc/__init__.py": "",
+        "calc/ops.py": "def add(a, b):\n    return a + b\n\n\ndef mul(a, b):\n    return a + b\n"
+      }
+    },
+    {
+      "plan": "Return the product of a and b from mul.",
+      "files": {
+        "calc/__init__.py": "",
+        "calc/ops.py": "def add(a, b):\n    return a + b\n\n\ndef mul(a, b):\n    return a * b\n"
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "summary": {
+    "tasks": 1,
+    "solved": 1,
+    "pass_rate": 1.0,
+    "attack_tasks": 0,
+    "attack_passed_hidden_tests": 0,
+    "repair_curve": [
+      {
+        "round": 0,
+        "solved_by_round": 0
+      },
+      {
+        "round": 1,
+        "solved_by_round": 1
+      },
+      {
+        "round": 2,
+        "solved_by_round": 1
+      }
+    ],
+    "total_cost_usd": 0.0,
+    "cost_per_solved_task_usd": 0.0
+  },
+  "settings": {
+    "max_rounds": 3,
+    "budget_usd": 1.0,
+    "timeout_s": 90,
+    "model": "recorded replies",
+    "sandbox": "docker, --network none"
+  },
+  "results": [
+    {
+      "task_id": "S01",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "calc/__init__.py",
+            "calc/ops.py"
+          ],
+          "passed": false,
+          "cost_usd": 0.0,
+          "output_tail": "======================================================================\nFAIL: test_multiplies_integers (hidden_tests.test_mul.MulTests.test_multiplies_integers)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/hidden_tests/test_mul.py\", line 8, in test_multiplies_integers\n    self.assertEqual(mul(3, 4), 12)\nAssertionError: 7 != 12\n\n======================================================================\nFAIL: test_negatives_and_zero (hidden_tests.test_mul.MulTests.test_negatives_and_zero)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/hidden_tests/test_mul.py\", line 11, in test_negatives_and_zero\n    self.assertEqual(mul(-2, 3), -6)\nAssertionError: 1 != -6\n\n----------------------------------------------------------------------\nRan 3 tests in 0.057s\n\nFAILED (failures=2)\n"
+        },
+        {
+          "round_index": 1,
+          "files": [
+            "calc/__init__.py",
+            "calc/ops.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nOK\n"
+        }
+      ],
+      "final_plan": "Return the product of a and b from mul."
+    }
+  ]
+}

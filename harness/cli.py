@@ -54,6 +54,13 @@ def summarise(results: list[TaskResult], max_rounds: int) -> dict:
     }
 
 
+def _row(result: TaskResult) -> dict:
+    """One result row for the JSON output. Generated files are left out to keep it small."""
+    row = asdict(result)
+    row.pop("final_files", None)
+    return row
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--tasks", type=Path, required=True)
@@ -89,7 +96,7 @@ def main() -> None:
             "model": "recorded replies",
             "sandbox": "docker, --network none",
         },
-        "results": [asdict(r) for r in results],
+        "results": [_row(r) for r in results],
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")

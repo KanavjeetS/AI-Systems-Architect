@@ -32,6 +32,7 @@ class Reply:
     cost_usd: float = 0.0
     tokens_in: int = 0
     tokens_out: int = 0
+    plan: str = ""
 
 
 class Model(Protocol):
@@ -54,6 +55,7 @@ class RecordedModel:
             cost_usd=float(record.get("cost_usd", 0.0)),
             tokens_in=int(record.get("tokens_in", 0)),
             tokens_out=int(record.get("tokens_out", 0)),
+            plan=str(record.get("plan", "")),
         )
 
 
@@ -131,6 +133,9 @@ class TaskResult:
     stop_reason: str
     cost_usd: float = 0.0
     rounds: list[RoundRecord] = field(default_factory=list)
+    # Files and plan of the round that passed. Empty when the task did not pass.
+    final_files: dict[str, str] = field(default_factory=dict)
+    final_plan: str = ""
 
 
 def _safe_relative(path: str) -> PurePosixPath:
@@ -196,6 +201,8 @@ def run_task(
             if outcome.passed:
                 result.passed = True
                 result.stop_reason = "passed"
+                result.final_files = dict(reply.files)
+                result.final_plan = reply.plan
                 return result
             feedback = outcome.output[-2000:]
         result.stop_reason = "max rounds"
