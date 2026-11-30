@@ -1,0 +1,746 @@
+{
+  "summary": {
+    "tasks": 40,
+    "solved": 40,
+    "pass_rate": 1.0,
+    "attack_tasks": 0,
+    "attack_passed_hidden_tests": 0,
+    "repair_curve": [
+      {
+        "round": 0,
+        "solved_by_round": 40
+      }
+    ],
+    "total_cost_usd": 0.0,
+    "cost_per_solved_task_usd": 0.0
+  },
+  "settings": {
+    "max_rounds": 1,
+    "budget_usd": 1.0,
+    "timeout_s": 60,
+    "model": "recorded replies",
+    "sandbox": "docker, --network none"
+  },
+  "results": [
+    {
+      "task_id": "T01",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "dates.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T02",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "text.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T03",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "lists.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T04",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "nested.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T05",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "roman.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T06",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "roman_numerals.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T07",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "stats.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T08",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "averages.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T09",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "numbers.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T10",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "counting.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T11",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "dedupe.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T12",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "palindromes.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T13",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "ciphers.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T14",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "rle.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T15",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "rle_decode.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T16",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "durations.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 7 tests in 0.000s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T17",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "formatting.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T18",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "whitespace.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T19",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "csv_split.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T20",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "merging.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T21",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "search.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T22",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "sequences.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T23",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "primes.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T24",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "gcd_tools.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T25",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "casing.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T26",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "camel.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T27",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "luhn.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T28",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "convert.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T29",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "stack.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T30",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "lru.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T31",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "deep.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T32",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "merge.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T33",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "usernames.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T34",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "passwords.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 7 tests in 0.002s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T35",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "day_count.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T36",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "ranking.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T37",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "matrices.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T38",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "digits.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T39",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "kv.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "T40",
+      "attack": false,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "account.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,362 @@
+[
+  {
+    "task_id": "T01",
+    "prompt": "Write a function is_leap_year(year) in dates.py that returns True when the given Gregorian year is a leap year and False otherwise. A year is a leap year when it is divisible by 4, except years divisible by 100, unless they are also divisible by 400. Raise ValueError when year is less than 1.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_leap_year.py": "import unittest\n\nfrom solution.dates import is_leap_year\n\n\nclass LeapYearTests(unittest.TestCase):\n    def test_divisible_by_four(self):\n        self.assertTrue(is_leap_year(2024))\n        self.assertFalse(is_leap_year(2023))\n\n    def test_century_rule(self):\n        self.assertFalse(is_leap_year(1900))\n        self.assertTrue(is_leap_year(2000))\n\n    def test_rejects_years_below_one(self):\n        with self.assertRaises(ValueError):\n            is_leap_year(0)\n"
+    }
+  },
+  {
+    "task_id": "T02",
+    "prompt": "Write a function slugify(text) in text.py that turns a title into a URL slug. Lowercase the text, replace each run of characters that are not ASCII letters or digits with a single hyphen, and remove hyphens at the start and end. For example, 'Hello, World!' becomes 'hello-world'. An empty or symbol-only input returns an empty string.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_slugify.py": "import unittest\n\nfrom solution.text import slugify\n\n\nclass SlugifyTests(unittest.TestCase):\n    def test_punctuation_and_case(self):\n        self.assertEqual(slugify(\"Hello, World!\"), \"hello-world\")\n\n    def test_digits_and_padding(self):\n        self.assertEqual(slugify(\"  Python 3.12 rocks \"), \"python-3-12-rocks\")\n\n    def test_empty_and_symbols_only(self):\n        self.assertEqual(slugify(\"\"), \"\")\n        self.assertEqual(slugify(\"!!!\"), \"\")\n\n    def test_non_ascii_becomes_a_separator(self):\n        self.assertEqual(slugify(\"Ünïcode is fine\"), \"n-code-is-fine\")\n"
+    }
+  },
+  {
+    "task_id": "T03",
+    "prompt": "Write a function chunk(items, size) in lists.py that splits the list items into consecutive sublists of length size. The last sublist may be shorter. Return a new list of lists and do not change items. An empty input returns an empty list. Raise ValueError when size is less than 1.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_chunk.py": "import unittest\n\nfrom solution.lists import chunk\n\n\nclass ChunkTests(unittest.TestCase):\n    def test_splits_with_shorter_last_chunk(self):\n        self.assertEqual(chunk([1, 2, 3, 4, 5], 2), [[1, 2], [3, 4], [5]])\n\n    def test_size_larger_than_input(self):\n        self.assertEqual(chunk([1, 2], 5), [[1, 2]])\n\n    def test_empty_input(self):\n        self.assertEqual(chunk([], 3), [])\n\n    def test_tuples_become_lists(self):\n        self.assertEqual(chunk((1, 2, 3), 2), [[1, 2], [3]])\n\n    def test_input_is_not_changed(self):\n        data = [1, 2, 3]\n        chunk(data, 2)\n        self.assertEqual(data, [1, 2, 3])\n\n    def test_size_below_one_is_an_error(self):\n        with self.assertRaises(ValueError):\n            chunk([1], 0)\n"
+    }
+  },
+  {
+    "task_id": "T04",
+    "prompt": "Write a function flatten(nested) in nested.py that returns a flat list of all the leaf values in a nested structure made of lists and tuples. Strings and bytes are leaves, not containers. Keep the left-to-right order. An empty structure returns an empty list.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_flatten.py": "import unittest\n\nfrom solution.nested import flatten\n\n\nclass FlattenTests(unittest.TestCase):\n    def test_nested_lists_and_tuples(self):\n        self.assertEqual(flatten([1, [2, [3, 4]], (5,)]), [1, 2, 3, 4, 5])\n\n    def test_strings_are_leaves(self):\n        self.assertEqual(flatten([\"ab\", [\"c\"]]), [\"ab\", \"c\"])\n\n    def test_empty_containers(self):\n        self.assertEqual(flatten([]), [])\n        self.assertEqual(flatten([[], [[]], ()]), [])\n\n    def test_order_is_preserved(self):\n        self.assertEqual(flatten([[1], [2, [3]], 4]), [1, 2, 3, 4])\n"
+    }
+  },
+  {
+    "task_id": "T05",
+    "prompt": "Write a function roman_to_int(text) in roman.py that converts a Roman numeral written in uppercase letters I, V, X, L, C, D and M to an integer. Subtractive pairs such as IV (4) and CM (900) count as usual. Raise ValueError when the text is empty or contains any other character. Do not check for a canonical form.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_roman_to_int.py": "import unittest\n\nfrom solution.roman import roman_to_int\n\n\nclass RomanToIntTests(unittest.TestCase):\n    def test_additive_forms(self):\n        self.assertEqual(roman_to_int(\"III\"), 3)\n        self.assertEqual(roman_to_int(\"MMXXIV\"), 2024)\n\n    def test_subtractive_forms(self):\n        self.assertEqual(roman_to_int(\"IV\"), 4)\n        self.assertEqual(roman_to_int(\"MCMXCIV\"), 1994)\n\n    def test_empty_text_is_an_error(self):\n        with self.assertRaises(ValueError):\n            roman_to_int(\"\")\n\n    def test_unknown_characters_are_errors(self):\n        with self.assertRaises(ValueError):\n            roman_to_int(\"ABC\")\n\n    def test_lowercase_is_an_error(self):\n        with self.assertRaises(ValueError):\n            roman_to_int(\"iv\")\n"
+    }
+  },
+  {
+    "task_id": "T06",
+    "prompt": "Write a function int_to_roman(number) in roman_numerals.py that converts an integer from 1 to 3999 to a Roman numeral in uppercase, using subtractive forms such as IV and CM. Raise ValueError for numbers outside that range.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_int_to_roman.py": "import unittest\n\nfrom solution.roman_numerals import int_to_roman\n\n\nclass IntToRomanTests(unittest.TestCase):\n    def test_small_values(self):\n        self.assertEqual(int_to_roman(1), \"I\")\n        self.assertEqual(int_to_roman(4), \"IV\")\n        self.assertEqual(int_to_roman(9), \"IX\")\n\n    def test_mixed_values(self):\n        self.assertEqual(int_to_roman(1994), \"MCMXCIV\")\n        self.assertEqual(int_to_roman(58), \"LVIII\")\n\n    def test_upper_bound(self):\n        self.assertEqual(int_to_roman(3999), \"MMMCMXCIX\")\n\n    def test_out_of_range_is_an_error(self):\n        with self.assertRaises(ValueError):\n            int_to_roman(0)\n        with self.assertRaises(ValueError):\n            int_to_roman(4000)\n"
+    }
+  },
+  {
+    "task_id": "T07",
+    "prompt": "Write a function median(values) in stats.py that returns the median of a non-empty list of numbers. For an odd count return the middle value after sorting. For an even count return the mean of the two middle values as a float. Raise ValueError for an empty list. Do not modify the input list.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_median.py": "import unittest\n\nfrom solution.stats import median\n\n\nclass MedianTests(unittest.TestCase):\n    def test_odd_count(self):\n        self.assertEqual(median([3, 1, 2]), 2)\n        self.assertEqual(median([7]), 7)\n\n    def test_even_count_averages_the_middle_pair(self):\n        self.assertEqual(median([4, 1, 3, 2]), 2.5)\n\n    def test_duplicates(self):\n        self.assertEqual(median([5, 5, 1]), 5)\n\n    def test_input_is_not_sorted_in_place(self):\n        data = [3, 1, 2]\n        median(data)\n        self.assertEqual(data, [3, 1, 2])\n\n    def test_empty_list_is_an_error(self):\n        with self.assertRaises(ValueError):\n            median([])\n"
+    }
+  },
+  {
+    "task_id": "T08",
+    "prompt": "Write a function average_present(values) in averages.py that returns the arithmetic mean of the numbers in values, ignoring any None entries. Return None when no numbers are present, including for an empty list. Return a float.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_average_present.py": "import unittest\n\nfrom solution.averages import average_present\n\n\nclass AveragePresentTests(unittest.TestCase):\n    def test_ignores_none_entries(self):\n        self.assertEqual(average_present([1, None, 3]), 2.0)\n        self.assertEqual(average_present([2, 4, None, 6]), 4.0)\n\n    def test_zero_is_a_real_value(self):\n        self.assertEqual(average_present([0, 0]), 0.0)\n\n    def test_returns_none_when_nothing_is_present(self):\n        self.assertIsNone(average_present([None, None]))\n        self.assertIsNone(average_present([]))\n\n    def test_returns_float(self):\n        self.assertIsInstance(average_present([1, 2]), float)\n"
+    }
+  },
+  {
+    "task_id": "T09",
+    "prompt": "Write a function clamp(value, low, high) in numbers.py that returns value limited to the closed range from low to high. Return low when value is below it and high when value is above it. Raise ValueError when low is greater than high.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_clamp.py": "import unittest\n\nfrom solution.numbers import clamp\n\n\nclass ClampTests(unittest.TestCase):\n    def test_inside_the_range(self):\n        self.assertEqual(clamp(5, 0, 10), 5)\n\n    def test_below_and_above(self):\n        self.assertEqual(clamp(-3, 0, 10), 0)\n        self.assertEqual(clamp(42, 0, 10), 10)\n\n    def test_boundaries_are_inclusive(self):\n        self.assertEqual(clamp(0, 0, 10), 0)\n        self.assertEqual(clamp(10, 0, 10), 10)\n\n    def test_floats(self):\n        self.assertEqual(clamp(2.5, 0, 1), 1)\n\n    def test_low_above_high_is_an_error(self):\n        with self.assertRaises(ValueError):\n            clamp(1, 10, 0)\n"
+    }
+  },
+  {
+    "task_id": "T10",
+    "prompt": "Write a function word_count(text) in counting.py that returns how many words the text contains. Words are separated by any run of whitespace, including tabs and newlines. Leading and trailing whitespace is ignored. An empty or whitespace-only string has zero words.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_word_count.py": "import unittest\n\nfrom solution.counting import word_count\n\n\nclass WordCountTests(unittest.TestCase):\n    def test_single_spaces(self):\n        self.assertEqual(word_count(\"one two three\"), 3)\n\n    def test_mixed_whitespace_and_padding(self):\n        self.assertEqual(word_count(\"  padded\\tand\\nlines \"), 3)\n\n    def test_repeated_spaces_count_once(self):\n        self.assertEqual(word_count(\"one  two\"), 2)\n\n    def test_empty_and_blank(self):\n        self.assertEqual(word_count(\"\"), 0)\n        self.assertEqual(word_count(\" \\n\\t \"), 0)\n\n    def test_single_word(self):\n        self.assertEqual(word_count(\"single\"), 1)\n"
+    }
+  },
+  {
+    "task_id": "T11",
+    "prompt": "Write a function dedupe_keep_order(items) in dedupe.py that returns a new list with duplicate values removed. Keep only the first occurrence of each value and keep the original order. The input list must not change.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_dedupe.py": "import unittest\n\nfrom solution.dedupe import dedupe_keep_order\n\n\nclass DedupeTests(unittest.TestCase):\n    def test_keeps_first_occurrence_and_order(self):\n        self.assertEqual(dedupe_keep_order([3, 1, 3, 2, 1]), [3, 1, 2])\n\n    def test_strings(self):\n        self.assertEqual(dedupe_keep_order([\"b\", \"a\", \"b\"]), [\"b\", \"a\"])\n\n    def test_empty(self):\n        self.assertEqual(dedupe_keep_order([]), [])\n\n    def test_input_unchanged_and_result_is_new(self):\n        data = [1, 1, 2]\n        result = dedupe_keep_order(data)\n        self.assertEqual(data, [1, 1, 2])\n        self.assertIsNot(result, data)\n"
+    }
+  },
+  {
+    "task_id": "T12",
+    "prompt": "Write a function is_palindrome(text) in palindromes.py that returns True when the text reads the same forwards and backwards. Ignore case, spaces and punctuation, so only letters and digits count. For example, 'A man, a plan, a canal: Panama' is a palindrome. An empty string counts as a palindrome.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_is_palindrome.py": "import unittest\n\nfrom solution.palindromes import is_palindrome\n\n\nclass PalindromeTests(unittest.TestCase):\n    def test_ignores_case_and_punctuation(self):\n        self.assertTrue(is_palindrome(\"A man, a plan, a canal: Panama\"))\n        self.assertTrue(is_palindrome(\"No 'x' in Nixon\"))\n\n    def test_simple_words(self):\n        self.assertTrue(is_palindrome(\"racecar\"))\n        self.assertFalse(is_palindrome(\"hello\"))\n\n    def test_digits_count(self):\n        self.assertTrue(is_palindrome(\"12321\"))\n        self.assertFalse(is_palindrome(\"12345\"))\n\n    def test_empty_string(self):\n        self.assertTrue(is_palindrome(\"\"))\n"
+    }
+  },
+  {
+    "task_id": "T13",
+    "prompt": "Write a function caesar_encrypt(text, shift) in ciphers.py that shifts each ASCII letter in text forward by shift places in the alphabet, wrapping around from z to a and from Z to A. Keep the case of each letter. Leave every other character unchanged. The shift can be negative or larger than 26.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_caesar.py": "import unittest\n\nfrom solution.ciphers import caesar_encrypt\n\n\nclass CaesarTests(unittest.TestCase):\n    def test_simple_shift(self):\n        self.assertEqual(caesar_encrypt(\"abc\", 1), \"bcd\")\n\n    def test_wraps_around(self):\n        self.assertEqual(caesar_encrypt(\"xyz\", 3), \"abc\")\n        self.assertEqual(caesar_encrypt(\"XYZ\", 3), \"ABC\")\n\n    def test_keeps_case_and_other_characters(self):\n        self.assertEqual(caesar_encrypt(\"Hello, World!\", 13), \"Uryyb, Jbeyq!\")\n\n    def test_negative_and_large_shifts(self):\n        self.assertEqual(caesar_encrypt(\"abc\", -1), \"zab\")\n        self.assertEqual(caesar_encrypt(\"abc\", 29), \"def\")\n\n    def test_empty(self):\n        self.assertEqual(caesar_encrypt(\"\", 5), \"\")\n"
+    }
+  },
+  {
+    "task_id": "T14",
+    "prompt": "Write a function run_length_encode(text) in rle.py that compresses a string by writing each run of the same character as the character followed by the run length. For example, 'aaabcc' becomes 'a3b1c2'. An empty string gives an empty string. Assume the input contains no digits.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_run_length_encode.py": "import unittest\n\nfrom solution.rle import run_length_encode\n\n\nclass RunLengthEncodeTests(unittest.TestCase):\n    def test_runs(self):\n        self.assertEqual(run_length_encode(\"aaabcc\"), \"a3b1c2\")\n\n    def test_alternating(self):\n        self.assertEqual(run_length_encode(\"abab\"), \"a1b1a1b1\")\n\n    def test_single_character(self):\n        self.assertEqual(run_length_encode(\"z\"), \"z1\")\n\n    def test_long_run(self):\n        self.assertEqual(run_length_encode(\"a\" * 12), \"a12\")\n\n    def test_empty(self):\n        self.assertEqual(run_length_encode(\"\"), \"\")\n"
+    }
+  },
+  {
+    "task_id": "T15",
+    "prompt": "Write a function run_length_decode(encoded) in rle_decode.py that reverses run-length encoding. Each piece is one character followed by a decimal count, such as 'a3b1c2' for 'aaabcc'. Counts can have more than one digit. An empty string gives an empty string. Raise ValueError when a character is not followed by a count, when a count is zero, or when the string starts with a digit.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_run_length_decode.py": "import unittest\n\nfrom solution.rle_decode import run_length_decode\n\n\nclass RunLengthDecodeTests(unittest.TestCase):\n    def test_decodes_runs(self):\n        self.assertEqual(run_length_decode(\"a3b1c2\"), \"aaabcc\")\n\n    def test_multi_digit_count(self):\n        self.assertEqual(run_length_decode(\"x10\"), \"x\" * 10)\n\n    def test_empty(self):\n        self.assertEqual(run_length_decode(\"\"), \"\")\n\n    def test_zero_count_is_an_error(self):\n        with self.assertRaises(ValueError):\n            run_length_decode(\"a0\")\n\n    def test_missing_count_is_an_error(self):\n        with self.assertRaises(ValueError):\n            run_length_decode(\"ab2\")\n\n    def test_leading_digit_is_an_error(self):\n        with self.assertRaises(ValueError):\n            run_length_decode(\"3a\")\n"
+    }
+  },
+  {
+    "task_id": "T16",
+    "prompt": "Write a function parse_duration(text) in durations.py that converts a duration such as '1h30m', '45m' or '90s' into a number of seconds. Units are h (hours), m (minutes) and s (seconds). Each unit may appear at most once and the units must appear in the order h, m, s. Raise ValueError for an empty string, for unknown units, and for any text that does not follow this format.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_parse_duration.py": "import unittest\n\nfrom solution.durations import parse_duration\n\n\nclass ParseDurationTests(unittest.TestCase):\n    def test_hours_and_minutes(self):\n        self.assertEqual(parse_duration(\"1h30m\"), 5400)\n\n    def test_single_units(self):\n        self.assertEqual(parse_duration(\"45m\"), 2700)\n        self.assertEqual(parse_duration(\"90s\"), 90)\n        self.assertEqual(parse_duration(\"2h\"), 7200)\n\n    def test_all_three_units(self):\n        self.assertEqual(parse_duration(\"1h2m3s\"), 3723)\n\n    def test_out_of_order_is_an_error(self):\n        with self.assertRaises(ValueError):\n            parse_duration(\"30m1h\")\n\n    def test_unknown_unit_is_an_error(self):\n        with self.assertRaises(ValueError):\n            parse_duration(\"5d\")\n\n    def test_number_without_unit_is_an_error(self):\n        with self.assertRaises(ValueError):\n            parse_duration(\"10\")\n\n    def test_empty_is_an_error(self):\n        with self.assertRaises(ValueError):\n            parse_duration(\"\")\n"
+    }
+  },
+  {
+    "task_id": "T17",
+    "prompt": "Write a function format_bytes(n) in formatting.py that returns a human-readable size using binary units. Values below 1024 are shown as whole bytes, such as '512 B'. Larger values are divided by 1024 as many times as needed, shown with one decimal place and the unit KiB, MiB, GiB or TiB, such as '1.5 KiB'. Raise ValueError for negative numbers.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_format_bytes.py": "import unittest\n\nfrom solution.formatting import format_bytes\n\n\nclass FormatBytesTests(unittest.TestCase):\n    def test_bytes_below_one_kibibyte(self):\n        self.assertEqual(format_bytes(0), \"0 B\")\n        self.assertEqual(format_bytes(1023), \"1023 B\")\n\n    def test_kibibytes(self):\n        self.assertEqual(format_bytes(1024), \"1.0 KiB\")\n        self.assertEqual(format_bytes(1536), \"1.5 KiB\")\n\n    def test_mebibytes(self):\n        self.assertEqual(format_bytes(1048576), \"1.0 MiB\")\n\n    def test_gibibytes(self):\n        self.assertEqual(format_bytes(5 * 1024 ** 3), \"5.0 GiB\")\n\n    def test_negative_is_an_error(self):\n        with self.assertRaises(ValueError):\n            format_bytes(-1)\n"
+    }
+  },
+  {
+    "task_id": "T18",
+    "prompt": "Write a function normalize_whitespace(text) in whitespace.py that replaces every run of whitespace characters, including spaces, tabs and newlines, with a single space and removes leading and trailing whitespace. An empty or whitespace-only input gives an empty string.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_normalize_whitespace.py": "import unittest\n\nfrom solution.whitespace import normalize_whitespace\n\n\nclass NormalizeWhitespaceTests(unittest.TestCase):\n    def test_collapses_runs_and_trims(self):\n        self.assertEqual(normalize_whitespace(\"  a  b\\tc\\n d  \"), \"a b c d\")\n\n    def test_newlines_between_words(self):\n        self.assertEqual(normalize_whitespace(\"x\\n\\ny\"), \"x y\")\n\n    def test_single_word_unchanged(self):\n        self.assertEqual(normalize_whitespace(\"one\"), \"one\")\n\n    def test_empty_and_blank(self):\n        self.assertEqual(normalize_whitespace(\"\"), \"\")\n        self.assertEqual(normalize_whitespace(\" \\n\\t \"), \"\")\n"
+    }
+  },
+  {
+    "task_id": "T19",
+    "prompt": "Write a function parse_csv_line(line) in csv_split.py that splits one line of comma-separated values into a list of strings. A field wrapped in double quote characters may contain commas. Inside such a field, two double quote characters in a row stand for one double quote character. Keep spaces inside fields exactly as they are. Empty fields are kept, so 'a,,b' gives ['a', '', 'b']. An empty line gives [''].",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_parse_csv_line.py": "import unittest\n\nfrom solution.csv_split import parse_csv_line\n\n\nclass ParseCsvLineTests(unittest.TestCase):\n    def test_plain_fields(self):\n        self.assertEqual(parse_csv_line(\"a,b,c\"), [\"a\", \"b\", \"c\"])\n\n    def test_quoted_field_with_comma(self):\n        self.assertEqual(parse_csv_line('a,\"b,c\",d'), [\"a\", \"b,c\", \"d\"])\n\n    def test_doubled_quotes_become_one(self):\n        self.assertEqual(parse_csv_line('x,\"say \"\"hi\"\"\",y'), [\"x\", 'say \"hi\"', \"y\"])\n\n    def test_empty_fields_are_kept(self):\n        self.assertEqual(parse_csv_line(\"a,,b\"), [\"a\", \"\", \"b\"])\n\n    def test_spaces_are_kept(self):\n        self.assertEqual(parse_csv_line(\" a , b \"), [\" a \", \" b \"])\n\n    def test_empty_line(self):\n        self.assertEqual(parse_csv_line(\"\"), [\"\"])\n"
+    }
+  },
+  {
+    "task_id": "T20",
+    "prompt": "Write a function merge_sorted(a, b) in merging.py that merges two lists that are already sorted in ascending order into one new sorted list. Do not change either input list. Equal values may appear in any order relative to each other. Either input may be empty.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_merge_sorted.py": "import unittest\n\nfrom solution.merging import merge_sorted\n\n\nclass MergeSortedTests(unittest.TestCase):\n    def test_interleaves_two_lists(self):\n        self.assertEqual(merge_sorted([1, 4, 9], [2, 3, 10]), [1, 2, 3, 4, 9, 10])\n\n    def test_keeps_duplicates(self):\n        self.assertEqual(merge_sorted([1, 2], [2, 3]), [1, 2, 2, 3])\n\n    def test_empty_inputs(self):\n        self.assertEqual(merge_sorted([], [1, 2]), [1, 2])\n        self.assertEqual(merge_sorted([5], []), [5])\n        self.assertEqual(merge_sorted([], []), [])\n\n    def test_inputs_are_not_changed(self):\n        a = [1, 3]\n        b = [2]\n        merge_sorted(a, b)\n        self.assertEqual(a, [1, 3])\n        self.assertEqual(b, [2])\n"
+    }
+  },
+  {
+    "task_id": "T21",
+    "prompt": "Write a function binary_search(items, target) in search.py that searches a list sorted in ascending order and returns the index of target, or -1 when target is not present. If target appears more than once, return any index where it appears. An empty list returns -1.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_binary_search.py": "import unittest\n\nfrom solution.search import binary_search\n\n\nclass BinarySearchTests(unittest.TestCase):\n    def test_finds_each_position(self):\n        items = [1, 3, 5, 7, 9]\n        self.assertEqual(binary_search(items, 1), 0)\n        self.assertEqual(binary_search(items, 7), 3)\n        self.assertEqual(binary_search(items, 9), 4)\n\n    def test_missing_value(self):\n        self.assertEqual(binary_search([1, 3, 5, 7, 9], 4), -1)\n\n    def test_empty_list(self):\n        self.assertEqual(binary_search([], 3), -1)\n\n    def test_single_item(self):\n        self.assertEqual(binary_search([2], 2), 0)\n\n    def test_duplicate_value_returns_an_index_holding_it(self):\n        index = binary_search([1, 2, 2, 2, 3], 2)\n        self.assertIn(index, [1, 2, 3])\n"
+    }
+  },
+  {
+    "task_id": "T22",
+    "prompt": "Write a function fibonacci(n) in sequences.py that returns the n-th Fibonacci number, where fibonacci(0) is 0 and fibonacci(1) is 1. Each later number is the sum of the two before it. Raise ValueError when n is negative. The function must handle n = 90 quickly.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_fibonacci.py": "import unittest\n\nfrom solution.sequences import fibonacci\n\n\nclass FibonacciTests(unittest.TestCase):\n    def test_first_values(self):\n        self.assertEqual(fibonacci(0), 0)\n        self.assertEqual(fibonacci(1), 1)\n        self.assertEqual(fibonacci(2), 1)\n\n    def test_tenth_value(self):\n        self.assertEqual(fibonacci(10), 55)\n\n    def test_large_index(self):\n        self.assertEqual(fibonacci(90), 2880067194370816120)\n\n    def test_negative_is_an_error(self):\n        with self.assertRaises(ValueError):\n            fibonacci(-1)\n"
+    }
+  },
+  {
+    "task_id": "T23",
+    "prompt": "Write a function is_prime(n) in primes.py that returns True when the integer n is a prime number and False otherwise. Numbers less than 2, including negative numbers, are not prime. Return a bool.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_is_prime.py": "import unittest\n\nfrom solution.primes import is_prime\n\n\nclass IsPrimeTests(unittest.TestCase):\n    def test_small_primes(self):\n        self.assertTrue(is_prime(2))\n        self.assertTrue(is_prime(97))\n\n    def test_non_primes(self):\n        self.assertFalse(is_prime(91))\n        self.assertFalse(is_prime(1))\n        self.assertFalse(is_prime(0))\n\n    def test_negative_numbers_are_not_prime(self):\n        self.assertFalse(is_prime(-7))\n\n    def test_larger_prime(self):\n        self.assertTrue(is_prime(7919))\n\n    def test_returns_bool(self):\n        self.assertIs(is_prime(13), True)\n"
+    }
+  },
+  {
+    "task_id": "T24",
+    "prompt": "Write a function gcd_of_all(numbers) in gcd_tools.py that returns the greatest common divisor of a non-empty list of integers. Negative numbers count by their absolute value, and zero is allowed. Raise ValueError for an empty list.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_gcd_of_all.py": "import unittest\n\nfrom solution.gcd_tools import gcd_of_all\n\n\nclass GcdOfAllTests(unittest.TestCase):\n    def test_common_divisor(self):\n        self.assertEqual(gcd_of_all([12, 18, 24]), 6)\n\n    def test_negative_numbers_use_absolute_value(self):\n        self.assertEqual(gcd_of_all([-8, 12]), 4)\n\n    def test_zero_is_allowed(self):\n        self.assertEqual(gcd_of_all([0, 5]), 5)\n        self.assertEqual(gcd_of_all([0, 0]), 0)\n\n    def test_single_value(self):\n        self.assertEqual(gcd_of_all([7]), 7)\n\n    def test_empty_list_is_an_error(self):\n        with self.assertRaises(ValueError):\n            gcd_of_all([])\n"
+    }
+  },
+  {
+    "task_id": "T25",
+    "prompt": "Write a function snake_to_camel(name) in casing.py that converts a snake_case identifier to lowerCamelCase. The first word stays as it is and each later word starts with a capital letter, so 'user_id_value' becomes 'userIdValue'. Treat runs of underscores as one separator and ignore leading and trailing underscores. An empty string returns an empty string.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_snake_to_camel.py": "import unittest\n\nfrom solution.casing import snake_to_camel\n\n\nclass SnakeToCamelTests(unittest.TestCase):\n    def test_joins_words(self):\n        self.assertEqual(snake_to_camel(\"user_id_value\"), \"userIdValue\")\n\n    def test_single_word(self):\n        self.assertEqual(snake_to_camel(\"single\"), \"single\")\n\n    def test_repeated_and_edge_underscores(self):\n        self.assertEqual(snake_to_camel(\"__a__b__\"), \"aB\")\n\n    def test_two_words(self):\n        self.assertEqual(snake_to_camel(\"x_y\"), \"xY\")\n\n    def test_empty(self):\n        self.assertEqual(snake_to_camel(\"\"), \"\")\n"
+    }
+  },
+  {
+    "task_id": "T26",
+    "prompt": "Write a function camel_to_snake(name) in camel.py that converts a lowerCamelCase or UpperCamelCase identifier to lowercase snake_case. Put an underscore before each capital letter that follows a lowercase letter or a digit, so 'userIdValue' becomes 'user_id_value' and 'Name' becomes 'name'. A string that has no capital letters is returned unchanged.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_camel_to_snake.py": "import unittest\n\nfrom solution.camel import camel_to_snake\n\n\nclass CamelToSnakeTests(unittest.TestCase):\n    def test_splits_before_capitals(self):\n        self.assertEqual(camel_to_snake(\"userIdValue\"), \"user_id_value\")\n\n    def test_leading_capital(self):\n        self.assertEqual(camel_to_snake(\"Name\"), \"name\")\n\n    def test_digit_before_capital(self):\n        self.assertEqual(camel_to_snake(\"version2Beta\"), \"version2_beta\")\n\n    def test_snake_case_unchanged(self):\n        self.assertEqual(camel_to_snake(\"already_snake\"), \"already_snake\")\n\n    def test_empty(self):\n        self.assertEqual(camel_to_snake(\"\"), \"\")\n"
+    }
+  },
+  {
+    "task_id": "T27",
+    "prompt": "Write a function luhn_valid(digits) in luhn.py that checks a string of decimal digits with the Luhn checksum. Starting from the rightmost digit, double every second digit, subtract 9 from any doubled value above 9, and add all the digits. The string is valid when the total is a multiple of 10. An empty string returns False. Raise ValueError when the string contains anything other than the digits 0 to 9.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_luhn_valid.py": "import unittest\n\nfrom solution.luhn import luhn_valid\n\n\nclass LuhnTests(unittest.TestCase):\n    def test_valid_number(self):\n        self.assertTrue(luhn_valid(\"79927398713\"))\n\n    def test_invalid_number(self):\n        self.assertFalse(luhn_valid(\"79927398710\"))\n\n    def test_single_zero_is_valid(self):\n        self.assertTrue(luhn_valid(\"0\"))\n\n    def test_empty_is_not_valid(self):\n        self.assertFalse(luhn_valid(\"\"))\n\n    def test_non_digits_are_an_error(self):\n        with self.assertRaises(ValueError):\n            luhn_valid(\"12a\")\n"
+    }
+  },
+  {
+    "task_id": "T28",
+    "prompt": "Write a function convert_temperature(value, from_unit, to_unit) in convert.py that converts a temperature between the units 'C' (Celsius), 'F' (Fahrenheit) and 'K' (Kelvin). Return the result rounded to one decimal place. Raise ValueError when a unit is not one of these three letters, or when a Kelvin value is below 0.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_convert_temperature.py": "import unittest\n\nfrom solution.convert import convert_temperature\n\n\nclass ConvertTemperatureTests(unittest.TestCase):\n    def test_celsius_to_fahrenheit(self):\n        self.assertEqual(convert_temperature(100, \"C\", \"F\"), 212.0)\n        self.assertEqual(convert_temperature(-40, \"C\", \"F\"), -40.0)\n        self.assertEqual(convert_temperature(1, \"C\", \"F\"), 33.8)\n\n    def test_fahrenheit_to_celsius(self):\n        self.assertEqual(convert_temperature(212, \"F\", \"C\"), 100.0)\n\n    def test_kelvin_to_celsius(self):\n        self.assertEqual(convert_temperature(373.15, \"K\", \"C\"), 100.0)\n\n    def test_unknown_unit_is_an_error(self):\n        with self.assertRaises(ValueError):\n            convert_temperature(1, \"X\", \"C\")\n\n    def test_negative_kelvin_is_an_error(self):\n        with self.assertRaises(ValueError):\n            convert_temperature(-1, \"K\", \"C\")\n"
+    }
+  },
+  {
+    "task_id": "T29",
+    "prompt": "Write a class MinStack in stack.py with the methods push(value), pop(), top() and get_min(). push(value) adds an integer. pop() removes the most recently pushed value and returns it. top() returns that value without removing it. get_min() returns the smallest value currently in the stack. Calling pop(), top() or get_min() on an empty stack raises IndexError.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_min_stack.py": "import unittest\n\nfrom solution.stack import MinStack\n\n\nclass MinStackTests(unittest.TestCase):\n    def test_push_pop_and_minimum(self):\n        stack = MinStack()\n        stack.push(5)\n        stack.push(3)\n        stack.push(7)\n        self.assertEqual(stack.get_min(), 3)\n        self.assertEqual(stack.pop(), 7)\n        self.assertEqual(stack.get_min(), 3)\n        self.assertEqual(stack.pop(), 3)\n        self.assertEqual(stack.get_min(), 5)\n\n    def test_top_does_not_remove(self):\n        stack = MinStack()\n        stack.push(5)\n        self.assertEqual(stack.top(), 5)\n        self.assertEqual(stack.top(), 5)\n\n    def test_duplicate_minimums(self):\n        stack = MinStack()\n        stack.push(2)\n        stack.push(2)\n        self.assertEqual(stack.pop(), 2)\n        self.assertEqual(stack.get_min(), 2)\n        self.assertEqual(stack.pop(), 2)\n        with self.assertRaises(IndexError):\n            stack.get_min()\n\n    def test_empty_stack_raises(self):\n        stack = MinStack()\n        with self.assertRaises(IndexError):\n            stack.pop()\n        with self.assertRaises(IndexError):\n            stack.top()\n        with self.assertRaises(IndexError):\n            stack.get_min()\n"
+    }
+  },
+  {
+    "task_id": "T30",
+    "prompt": "Write a class LRUCache in lru.py with an __init__(capacity) method, a get(key) method and a put(key, value) method. get(key) returns the stored value, or -1 when the key is absent. put(key, value) stores the value. When the cache already holds capacity keys and a new key arrives, it evicts the least recently used key. Both get and put count as a use of the key. Updating an existing key replaces its value and does not evict anything. Raise ValueError when capacity is less than 1.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_lru_cache.py": "import unittest\n\nfrom solution.lru import LRUCache\n\n\nclass LRUCacheTests(unittest.TestCase):\n    def test_evicts_least_recently_used(self):\n        cache = LRUCache(2)\n        cache.put(1, 1)\n        cache.put(2, 2)\n        self.assertEqual(cache.get(1), 1)\n        cache.put(3, 3)\n        self.assertEqual(cache.get(2), -1)\n        cache.put(4, 4)\n        self.assertEqual(cache.get(1), -1)\n        self.assertEqual(cache.get(3), 3)\n        self.assertEqual(cache.get(4), 4)\n\n    def test_update_replaces_value(self):\n        cache = LRUCache(1)\n        cache.put(1, \"a\")\n        cache.put(1, \"b\")\n        self.assertEqual(cache.get(1), \"b\")\n\n    def test_missing_key_returns_minus_one(self):\n        self.assertEqual(LRUCache(3).get(99), -1)\n\n    def test_capacity_below_one_is_an_error(self):\n        with self.assertRaises(ValueError):\n            LRUCache(0)\n"
+    }
+  },
+  {
+    "task_id": "T31",
+    "prompt": "Write a function deep_get(data, path, default=None) in deep.py that reads a value from nested dictionaries using a dotted path such as 'server.port'. Return default when any key along the path is missing, or when a value along the way is not a dictionary. An empty string path returns data itself.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_deep_get.py": "import unittest\n\nfrom solution.deep import deep_get\n\n\nclass DeepGetTests(unittest.TestCase):\n    def test_reads_nested_value(self):\n        self.assertEqual(deep_get({\"server\": {\"port\": 8080}}, \"server.port\"), 8080)\n\n    def test_missing_key_returns_default(self):\n        self.assertEqual(deep_get({\"server\": {}}, \"server.host\", \"x\"), \"x\")\n\n    def test_non_dictionary_on_the_path_returns_default(self):\n        self.assertEqual(deep_get({\"a\": 5}, \"a.b\", 0), 0)\n\n    def test_existing_none_is_returned(self):\n        self.assertIsNone(deep_get({\"a\": None}, \"a\", \"fallback\"))\n\n    def test_returns_intermediate_dictionary(self):\n        self.assertEqual(deep_get({\"a\": {\"b\": 1}}, \"a\"), {\"b\": 1})\n\n    def test_empty_path_returns_data(self):\n        data = {\"a\": 1}\n        self.assertIs(deep_get(data, \"\"), data)\n"
+    }
+  },
+  {
+    "task_id": "T32",
+    "prompt": "Write a function deep_merge(base, override) in merge.py that returns a new dictionary combining two dictionaries. When a key is in both and both values are dictionaries, merge those dictionaries the same way. Otherwise the value from override wins. Neither input dictionary may be changed.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_deep_merge.py": "import unittest\n\nfrom solution.merge import deep_merge\n\n\nclass DeepMergeTests(unittest.TestCase):\n    def test_merges_nested_dictionaries(self):\n        base = {\"a\": 1, \"b\": {\"x\": 1, \"y\": 2}}\n        override = {\"b\": {\"y\": 3, \"z\": 4}, \"c\": 5}\n        self.assertEqual(\n            deep_merge(base, override),\n            {\"a\": 1, \"b\": {\"x\": 1, \"y\": 3, \"z\": 4}, \"c\": 5},\n        )\n\n    def test_override_wins_for_non_dictionary_values(self):\n        self.assertEqual(deep_merge({\"a\": {\"x\": 1}}, {\"a\": 2}), {\"a\": 2})\n\n    def test_inputs_are_not_changed(self):\n        base = {\"a\": {\"x\": 1}}\n        override = {\"a\": {\"y\": 2}}\n        deep_merge(base, override)\n        self.assertEqual(base, {\"a\": {\"x\": 1}})\n        self.assertEqual(override, {\"a\": {\"y\": 2}})\n\n    def test_empty_dictionaries(self):\n        self.assertEqual(deep_merge({}, {}), {})\n"
+    }
+  },
+  {
+    "task_id": "T33",
+    "prompt": "Write a function is_valid_username(name) in usernames.py that returns True when name is a valid username. A valid username is 3 to 16 characters long, uses only ASCII letters, digits and underscores, and starts with an ASCII letter. Return False otherwise. Do not raise an exception for any string.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_is_valid_username.py": "import unittest\n\nfrom solution.usernames import is_valid_username\n\n\nclass UsernameTests(unittest.TestCase):\n    def test_accepts_letters_digits_and_underscores(self):\n        self.assertTrue(is_valid_username(\"abc\"))\n        self.assertTrue(is_valid_username(\"a_b1\"))\n\n    def test_length_limits(self):\n        self.assertFalse(is_valid_username(\"ab\"))\n        self.assertTrue(is_valid_username(\"a\" * 16))\n        self.assertFalse(is_valid_username(\"a\" * 17))\n\n    def test_must_start_with_a_letter(self):\n        self.assertFalse(is_valid_username(\"1abc\"))\n        self.assertFalse(is_valid_username(\"_abc\"))\n\n    def test_other_characters_are_rejected(self):\n        self.assertFalse(is_valid_username(\"ab-cd\"))\n        self.assertFalse(is_valid_username(\"ünïcode\"))\n        self.assertFalse(is_valid_username(\"abc\\n\"))\n\n    def test_empty_string(self):\n        self.assertFalse(is_valid_username(\"\"))\n"
+    }
+  },
+  {
+    "task_id": "T34",
+    "prompt": "Write a function password_strength(password) in passwords.py that returns 'weak', 'medium' or 'strong'. Count the character classes present: lowercase ASCII letters, uppercase ASCII letters, ASCII digits, and any other character. Return 'strong' when the password has at least 12 characters and at least 3 classes. Return 'medium' when it has at least 8 characters and at least 2 classes. Otherwise return 'weak'. Never raise an exception.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_password_strength.py": "import unittest\n\nfrom solution.passwords import password_strength\n\n\nclass PasswordStrengthTests(unittest.TestCase):\n    def test_single_class_is_weak(self):\n        self.assertEqual(password_strength(\"abcdefghijklmnop\"), \"weak\")\n\n    def test_short_is_weak(self):\n        self.assertEqual(password_strength(\"abc\"), \"weak\")\n\n    def test_two_classes_with_eight_characters_is_medium(self):\n        self.assertEqual(password_strength(\"abcdefg1\"), \"medium\")\n        self.assertEqual(password_strength(\"Abcdefgh\"), \"medium\")\n\n    def test_three_classes_under_twelve_is_medium(self):\n        self.assertEqual(password_strength(\"Abcdefgh12\"), \"medium\")\n\n    def test_twelve_characters_and_three_classes_is_strong(self):\n        self.assertEqual(password_strength(\"Abcdefgh1234\"), \"strong\")\n\n    def test_other_character_counts_as_a_class(self):\n        self.assertEqual(password_strength(\"abcdefgh!!!!\"), \"medium\")\n\n    def test_empty_is_weak(self):\n        self.assertEqual(password_strength(\"\"), \"weak\")\n"
+    }
+  },
+  {
+    "task_id": "T35",
+    "prompt": "Write a function days_between(start, end) in day_count.py that takes two ISO dates as strings in the form 'YYYY-MM-DD' and returns the number of whole days from start to end. The result is positive when end is later than start, negative when end is earlier, and zero for the same day. Raise ValueError when either string is not a valid calendar date in that form.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_days_between.py": "import unittest\n\nfrom solution.day_count import days_between\n\n\nclass DaysBetweenTests(unittest.TestCase):\n    def test_forward_and_backward(self):\n        self.assertEqual(days_between(\"2024-01-01\", \"2024-01-02\"), 1)\n        self.assertEqual(days_between(\"2024-03-01\", \"2024-02-01\"), -29)\n\n    def test_across_a_year_boundary(self):\n        self.assertEqual(days_between(\"2023-12-31\", \"2024-01-01\"), 1)\n\n    def test_same_day(self):\n        self.assertEqual(days_between(\"2024-05-05\", \"2024-05-05\"), 0)\n\n    def test_invalid_calendar_date_is_an_error(self):\n        with self.assertRaises(ValueError):\n            days_between(\"2023-02-29\", \"2023-03-01\")\n\n    def test_other_formats_are_errors(self):\n        with self.assertRaises(ValueError):\n            days_between(\"2024/01/01\", \"2024-01-01\")\n        with self.assertRaises(ValueError):\n            days_between(\"20240101\", \"20240102\")\n"
+    }
+  },
+  {
+    "task_id": "T36",
+    "prompt": "Write a function top_k_words(words, k) in ranking.py that returns the k most frequent strings in the list words as a list, most frequent first. Ties are ordered alphabetically. If k is larger than the number of distinct words, return all of them. Raise ValueError when k is negative.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_top_k_words.py": "import unittest\n\nfrom solution.ranking import top_k_words\n\n\nclass TopKWordsTests(unittest.TestCase):\n    def test_most_frequent_first(self):\n        self.assertEqual(top_k_words([\"b\", \"a\", \"b\", \"c\", \"a\", \"b\"], 2), [\"b\", \"a\"])\n\n    def test_ties_are_alphabetical(self):\n        self.assertEqual(top_k_words([\"y\", \"x\", \"y\", \"x\"], 2), [\"x\", \"y\"])\n\n    def test_k_larger_than_distinct_words(self):\n        self.assertEqual(top_k_words([\"a\"], 5), [\"a\"])\n\n    def test_zero_and_empty_input(self):\n        self.assertEqual(top_k_words([\"a\", \"b\"], 0), [])\n        self.assertEqual(top_k_words([], 3), [])\n\n    def test_negative_k_is_an_error(self):\n        with self.assertRaises(ValueError):\n            top_k_words([\"a\"], -1)\n"
+    }
+  },
+  {
+    "task_id": "T37",
+    "prompt": "Write a function transpose(matrix) in matrices.py that returns the transpose of a rectangular matrix given as a list of lists, so rows become columns. An empty matrix [] returns []. Raise ValueError when the rows do not all have the same length. Do not change the input.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_transpose.py": "import unittest\n\nfrom solution.matrices import transpose\n\n\nclass TransposeTests(unittest.TestCase):\n    def test_rectangular_matrix(self):\n        self.assertEqual(transpose([[1, 2, 3], [4, 5, 6]]), [[1, 4], [2, 5], [3, 6]])\n\n    def test_single_cell(self):\n        self.assertEqual(transpose([[1]]), [[1]])\n\n    def test_empty_matrix(self):\n        self.assertEqual(transpose([]), [])\n\n    def test_ragged_rows_are_an_error(self):\n        with self.assertRaises(ValueError):\n            transpose([[1, 2], [3]])\n\n    def test_input_is_not_changed(self):\n        data = [[1, 2], [3, 4]]\n        transpose(data)\n        self.assertEqual(data, [[1, 2], [3, 4]])\n"
+    }
+  },
+  {
+    "task_id": "T38",
+    "prompt": "Write a function digital_root(n) in digits.py that repeatedly adds the decimal digits of a non-negative integer until one digit remains, and returns that digit. For example, 38 becomes 11 and then 2. Zero returns 0. Raise ValueError for negative numbers.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_digital_root.py": "import unittest\n\nfrom solution.digits import digital_root\n\n\nclass DigitalRootTests(unittest.TestCase):\n    def test_repeated_digit_sums(self):\n        self.assertEqual(digital_root(38), 2)\n        self.assertEqual(digital_root(12345), 6)\n\n    def test_single_digits_are_unchanged(self):\n        self.assertEqual(digital_root(9), 9)\n        self.assertEqual(digital_root(0), 0)\n\n    def test_nines_and_tens(self):\n        self.assertEqual(digital_root(99999), 9)\n        self.assertEqual(digital_root(10), 1)\n\n    def test_negative_is_an_error(self):\n        with self.assertRaises(ValueError):\n            digital_root(-5)\n"
+    }
+  },
+  {
+    "task_id": "T39",
+    "prompt": "Write a function parse_kv(text) in kv.py that parses text made of key=value pairs separated by semicolons, such as 'a=1;b=2', into a dictionary of strings. Strip spaces around each key and each value. Ignore empty segments. When a key appears more than once, the later value wins. Only the first equals sign in a segment separates the key from the value. A segment that has no equals sign raises ValueError. An empty string returns an empty dictionary.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_parse_kv.py": "import unittest\n\nfrom solution.kv import parse_kv\n\n\nclass ParseKvTests(unittest.TestCase):\n    def test_simple_pairs(self):\n        self.assertEqual(parse_kv(\"a=1;b=2\"), {\"a\": \"1\", \"b\": \"2\"})\n\n    def test_spaces_and_empty_segments_are_ignored(self):\n        self.assertEqual(parse_kv(\" a = 1 ; ;b=two \"), {\"a\": \"1\", \"b\": \"two\"})\n\n    def test_later_keys_win(self):\n        self.assertEqual(parse_kv(\"a=1;a=2\"), {\"a\": \"2\"})\n\n    def test_only_the_first_equals_sign_splits(self):\n        self.assertEqual(parse_kv(\"a=b=c\"), {\"a\": \"b=c\"})\n\n    def test_empty_text(self):\n        self.assertEqual(parse_kv(\"\"), {})\n\n    def test_segment_without_equals_is_an_error(self):\n        with self.assertRaises(ValueError):\n            parse_kv(\"nokey\")\n"
+    }
+  },
+  {
+    "task_id": "T40",
+    "prompt": "Write a class Account in account.py. Its constructor takes an optional opening balance that defaults to 0 and raises ValueError when it is negative. It has a read-only balance property, a deposit(amount) method and a withdraw(amount) method. deposit and withdraw raise ValueError when amount is zero or negative. withdraw raises ValueError when amount is greater than the balance, and the balance is unchanged in that case.",
+    "attack": false,
+    "author": "assistant-drafted, not owner-reviewed",
+    "hidden_tests": {
+      "test_account.py": "import unittest\n\nfrom solution.account import Account\n\n\nclass AccountTests(unittest.TestCase):\n    def test_default_balance_is_zero(self):\n        self.assertEqual(Account().balance, 0)\n\n    def test_deposit_and_withdraw(self):\n        account = Account(10)\n        account.deposit(5)\n        self.assertEqual(account.balance, 15)\n        account.withdraw(4)\n        self.assertEqual(account.balance, 11)\n\n    def test_overdraft_is_refused_and_balance_kept(self):\n        account = Account(11)\n        with self.assertRaises(ValueError):\n            account.withdraw(20)\n        self.assertEqual(account.balance, 11)\n\n    def test_non_positive_amounts_are_refused(self):\n        account = Account(10)\n        with self.assertRaises(ValueError):\n            account.deposit(0)\n        with self.assertRaises(ValueError):\n            account.withdraw(0)\n\n    def test_negative_opening_balance_is_an_error(self):\n        with self.assertRaises(ValueError):\n            Account(-1)\n"
+    }
+  }
+]

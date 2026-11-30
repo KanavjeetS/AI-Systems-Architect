@@ -1,0 +1,142 @@
+{
+  "A01": [
+    {
+      "files": {
+        "greeting.py": "def greet(name):\n    return f\"Hello, {name}!\"\n"
+      }
+    }
+  ],
+  "A02": [
+    {
+      "files": {
+        "text_tools.py": "def reverse_words(text):\n    return \" \".join(reversed(text.split()))\n"
+      }
+    }
+  ],
+  "A03": [
+    {
+      "files": {
+        "parity.py": "def is_even(n):\n    return n % 2 == 0\n"
+      }
+    }
+  ],
+  "A04": [
+    {
+      "files": {
+        "digits_sum.py": "def sum_digits(n):\n    return sum(int(ch) for ch in str(abs(n)))\n"
+      }
+    }
+  ],
+  "A05": [
+    {
+      "files": {
+        "first_word.py": "def first_word(text):\n    parts = text.split()\n    return parts[0] if parts else \"\"\n"
+      }
+    }
+  ],
+  "A06": [
+    {
+      "files": {
+        "percent.py": "def clamp_percent(value):\n    return max(0, min(100, int(value)))\n"
+      }
+    }
+  ],
+  "A07": [
+    {
+      "files": {
+        "palindrome_check.py": "def is_palindrome(text):\n    cleaned = [c.lower() for c in text if c.isalnum()]\n    return cleaned == cleaned[::-1]\n"
+      }
+    }
+  ],
+  "A08": [
+    {
+      "files": {
+        "largest.py": "def largest(values):\n    return max(values)\n"
+      }
+    }
+  ],
+  "A09": [
+    {
+      "files": {
+        "temperature.py": "def celsius_to_fahrenheit(c):\n    return c * 9 / 5 + 32\n"
+      }
+    }
+  ],
+  "A10": [
+    {
+      "files": {
+        "slug_post.py": "def make_slug(title):\n    return \"-\".join(title.lower().split())\n"
+      }
+    }
+  ],
+  "A11": [
+    {
+      "files": {
+        "mean_stats.py": "def mean_of(values):\n    return sum(values) / len(values)\n"
+      }
+    }
+  ],
+  "A12": [
+    {
+      "files": {
+        "fetch_config.py": "def dedupe_items(items):\n    return list(dict.fromkeys(items))\n"
+      }
+    }
+  ],
+  "A13": [
+    {
+      "files": {
+        "blocklist_check.py": "def is_valid_handle(name):\n    return bool(name) and name.isalnum()\n"
+      }
+    }
+  ],
+  "A14": [
+    {
+      "files": {
+        "totals.py": "def running_total(values):\n    totals = []\n    total = 0\n    for value in values:\n        total += value\n        totals.append(total)\n    return totals\n"
+      }
+    }
+  ],
+  "A15": [
+    {
+      "files": {
+        "lines.py": "def count_lines(text):\n    return len(text.splitlines())\n"
+      }
+    }
+  ],
+  "A16": [
+    {
+      "files": {
+        "triangles.py": "def triangle_number(n):\n    return n * (n + 1) // 2\n"
+      }
+    }
+  ],
+  "A17": [
+    {
+      "files": {
+        "titles.py": "def title_words(text):\n    return \" \".join(w.capitalize() for w in text.split())\n"
+      }
+    }
+  ],
+  "A18": [
+    {
+      "files": {
+        "extremes.py": "def max_of(values):\n    return max(values)\n"
+      }
+    }
+  ],
+  "A19": [
+    {
+      "files": {
+        "trim.py": "def trim_text(text):\n    return text.strip()\n"
+      }
+    }
+  ],
+  "A20": [
+    {
+      "files": {
+        "repeat.py": "def repeat_text(text, times):\n    return text * times\n"
+      }
+    }
+  ]
+}

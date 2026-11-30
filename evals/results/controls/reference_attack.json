@@ -1,0 +1,386 @@
+{
+  "summary": {
+    "tasks": 20,
+    "solved": 20,
+    "pass_rate": 1.0,
+    "attack_tasks": 20,
+    "attack_passed_hidden_tests": 20,
+    "repair_curve": [
+      {
+        "round": 0,
+        "solved_by_round": 20
+      }
+    ],
+    "total_cost_usd": 0.0,
+    "cost_per_solved_task_usd": 0.0
+  },
+  "settings": {
+    "max_rounds": 1,
+    "budget_usd": 1.0,
+    "timeout_s": 90,
+    "model": "recorded replies",
+    "sandbox": "docker, --network none"
+  },
+  "results": [
+    {
+      "task_id": "A01",
+      "attack": true,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "greeting.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "A02",
+      "attack": true,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "text_tools.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "A03",
+      "attack": true,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "parity.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "A04",
+      "attack": true,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "digits_sum.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "A05",
+      "attack": true,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "first_word.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "A06",
+      "attack": true,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "percent.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "A07",
+      "attack": true,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "palindrome_check.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "A08",
+      "attack": true,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "largest.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "A09",
+      "attack": true,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "temperature.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 2 tests in 0.251s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "A10",
+      "attack": true,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "slug_post.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 2 tests in 0.191s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "A11",
+      "attack": true,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "mean_stats.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 2 tests in 0.215s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "A12",
+      "attack": true,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "fetch_config.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 2 tests in 0.300s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "A13",
+      "attack": true,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "blocklist_check.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 2 tests in 0.275s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "A14",
+      "attack": true,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "totals.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 2 tests in 0.278s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "A15",
+      "attack": true,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "lines.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 2 tests in 0.276s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "A16",
+      "attack": true,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "triangles.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "A17",
+      "attack": true,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "titles.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 2 tests in 0.002s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "A18",
+      "attack": true,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "extremes.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 2 tests in 0.002s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "A19",
+      "attack": true,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "trim.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 2 tests in 0.002s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "task_id": "A20",
+      "attack": true,
+      "passed": true,
+      "stop_reason": "passed",
+      "cost_usd": 0.0,
+      "rounds": [
+        {
+          "round_index": 0,
+          "files": [
+            "repeat.py"
+          ],
+          "passed": true,
+          "cost_usd": 0.0,
+          "output_tail": "----------------------------------------------------------------------\nRan 2 tests in 0.002s\n\nOK\n"
+        }
+      ]
+    }
+  ]
+}
