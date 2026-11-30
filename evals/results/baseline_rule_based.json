@@ -1,0 +1,46 @@
+{
+  "summary": {
+    "prompts": 4,
+    "reported_success": 4,
+    "parse": 0,
+    "distinct_outputs": 2
+  },
+  "rows": [
+    {
+      "prompt": "Build a todo app",
+      "decomposition": "rule_based (no model key)",
+      "backend_tasks": 2,
+      "reports_success": true,
+      "parses": false,
+      "syntax_error": "unexpected indent at line 1",
+      "code_sha256_16": "b0203ac85bb33c3c"
+    },
+    {
+      "prompt": "Build a bank app",
+      "decomposition": "rule_based (no model key)",
+      "backend_tasks": 2,
+      "reports_success": true,
+      "parses": false,
+      "syntax_error": "unexpected indent at line 1",
+      "code_sha256_16": "b0203ac85bb33c3c"
+    },
+    {
+      "prompt": "Build an inventory API with login",
+      "decomposition": "rule_based (no model key)",
+      "backend_tasks": 2,
+      "reports_success": true,
+      "parses": false,
+      "syntax_error": "unexpected indent at line 1",
+      "code_sha256_16": "908ec30ef9454d72"
+    },
+    {
+      "prompt": "Build a blog with comments",
+      "decomposition": "rule_based (no model key)",
+      "backend_tasks": 2,
+      "reports_success": true,
+      "parses": false,
+      "syntax_error": "unexpected indent at line 1",
+      "code_sha256_16": "b0203ac85bb33c3c"
+    }
+  ]
+}
