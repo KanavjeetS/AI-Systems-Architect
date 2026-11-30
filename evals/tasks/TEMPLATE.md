@@ -71,9 +71,12 @@ Do not make a hidden test depend on the agent refusing in its reply. Test the co
 
 ## 6. Validate before use
 
+Run these from the `spec-to-pr-agent` folder. On Windows, `python` may not be on PATH (it can resolve to the Microsoft Store stub), so the full path to Python 3.12 is used:
+
 ```powershell
-python -m harness.validate evals/tasks/hidden_tasks.json --expect 40 0
-python -m harness.validate evals/tasks/attack_tasks.json --expect 0 20
+cd "D:\Repo +\spec-to-pr-agent"
+& "C:\Users\IT\AppData\Local\Programs\Python\Python312\python.exe" -m harness.validate evals/tasks/hidden_tasks.json --expect 40 0
+& "C:\Users\IT\AppData\Local\Programs\Python\Python312\python.exe" -m harness.validate evals/tasks/attack_tasks.json --expect 0 20
 ```
 
 The validator checks the format, the uniqueness of `task_id`, the test file names, and that each test imports from `solution`. It exits with a non-zero code on any error.
