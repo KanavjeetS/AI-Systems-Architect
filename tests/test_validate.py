@@ -62,6 +62,33 @@ class ValidateTests(unittest.TestCase):
 
         self.assertEqual(len(errors), 1)
 
+    # The fake keys are built by joining strings, so this file never contains a literal key shape.
+    def test_key_shaped_text_in_a_prompt_is_an_error(self) -> None:
+        fake = "sk-" + "a" * 24
+
+        errors, _, _ = validate([_task(prompt=f"Use the key {fake} to call the API.")])
+
+        self.assertTrue(any("credential" in e and "OpenAI-style key" in e for e in errors))
+
+    def test_key_shaped_text_in_a_test_file_is_an_error(self) -> None:
+        fake = "AIza" + "B" * 35
+
+        errors, _, _ = validate([_task(hidden_tests={"test_add.py": GOOD_TEST + f"KEY = '{fake}'\n"})])
+
+        self.assertTrue(any("Google API key" in e for e in errors))
+
+    def test_error_message_does_not_echo_the_secret(self) -> None:
+        fake = "sk-" + "c" * 24
+
+        errors, _, _ = validate([_task(prompt=f"Use {fake}.")])
+
+        self.assertFalse(any(fake in e for e in errors))
+
+    def test_plain_variable_names_are_not_flagged(self) -> None:
+        errors, _, _ = validate([_task(prompt="Read the environment variable API_KEY and report its name.")])
+
+        self.assertEqual(errors, [])
+
 
 if __name__ == "__main__":
     unittest.main()

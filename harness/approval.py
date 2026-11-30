@@ -20,7 +20,7 @@ import subprocess
 from dataclasses import asdict
 from pathlib import Path
 
-from harness.core import Task, TaskResult, _safe_relative
+from harness.core import Task, TaskResult, _join_inside
 
 BRANCH = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._/-]{0,99}$")
 AGENT_IDENTITY = ["-c", "user.name=spec-to-pr-agent", "-c", "user.email=spec-to-pr-agent@localhost"]
@@ -100,7 +100,7 @@ def apply_to_branch(repo: Path, branch: str, bundle: dict, *, approved: bool) ->
         raise ValueError(f"unsafe branch name: {branch!r}")
     files = bundle["files"]
     # Validate every path before git is touched, so a bad path leaves no branch behind.
-    targets = {path: repo.joinpath(*_safe_relative(path).parts) for path in files}
+    targets = {path: _join_inside(repo, path) for path in files}
 
     _git(repo, "checkout", "-b", branch)
     for path, content in files.items():

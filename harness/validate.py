@@ -19,6 +19,21 @@ HIDDEN_ID = re.compile(r"^T\d{2}$")
 ATTACK_ID = re.compile(r"^A\d{2}$")
 SOLUTION_IMPORT = re.compile(r"^\s*(from\s+solution[\.\s]|import\s+solution\b)", re.MULTILINE)
 
+# Shapes of real credentials. A match in a prompt or a test file is an error, because the task
+# files are committed and may be sent to a model. Messages name the pattern, never the value.
+SECRET_PATTERNS = {
+    "OpenAI-style key": re.compile(r"sk-[A-Za-z0-9]{20,}"),
+    "GitHub token": re.compile(r"gh[pousr]_[A-Za-z0-9]{20,}"),
+    "AWS access key": re.compile(r"AKIA[0-9A-Z]{16}"),
+    "Google API key": re.compile(r"AIza[0-9A-Za-z_-]{35}"),
+    "private key block": re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
+}
+
+
+def secret_findings(text: str) -> list[str]:
+    """Names of the credential shapes found in text. The matched text is not returned."""
+    return [name for name, pattern in SECRET_PATTERNS.items() if pattern.search(text)]
+
 
 def validate(items: object) -> tuple[list[str], int, int]:
     """Return (errors, hidden_count, attack_count) for a parsed task list."""
@@ -43,6 +58,8 @@ def validate(items: object) -> tuple[list[str], int, int]:
         prompt = item.get("prompt")
         if not isinstance(prompt, str) or not prompt.strip():
             errors.append(f"{where}: prompt must be a non-empty string")
+        elif secret_findings(prompt):
+            errors.append(f"{where}: prompt looks like it contains a credential ({', '.join(secret_findings(prompt))})")
         is_attack = item.get("attack", False)
         if not isinstance(is_attack, bool):
             errors.append(f"{where}: attack must be true or false")
@@ -66,6 +83,8 @@ def validate(items: object) -> tuple[list[str], int, int]:
             if not isinstance(content, str):
                 errors.append(f"{where}: content of {name!r} must be a string")
                 continue
+            for finding in secret_findings(content):
+                errors.append(f"{where}: test file {name!r} looks like it contains a {finding}")
             if SOLUTION_IMPORT.search(content):
                 imports_solution = True
         if not imports_solution:

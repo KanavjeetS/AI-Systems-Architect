@@ -164,6 +164,8 @@ class DockerIsolationFlagsTests(unittest.TestCase):
         self.assertEqual(command[command.index("--memory") + 1], "512m")
         self.assertEqual(command[command.index("--pids-limit") + 1], "128")
         self.assertEqual(command[command.index("--user") + 1], "65534:65534")
+        self.assertEqual(command[command.index("--cap-drop") + 1], "ALL")
+        self.assertEqual(command[command.index("--security-opt") + 1], "no-new-privileges")
         self.assertIn(DEFAULT_IMAGE, command)
         self.assertIn(":/work:ro", " ".join(command))
 

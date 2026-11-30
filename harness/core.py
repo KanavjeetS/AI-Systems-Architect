@@ -86,6 +86,7 @@ def build_docker_command(
         "--read-only", "--tmpfs", "/tmp:rw,size=64m",
         "--memory", memory, "--cpus", cpus, "--pids-limit", str(pids_limit),
         "--user", "65534:65534",
+        "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
         "-v", f"{workdir}:/work:ro",
         "-w", "/work",
         "-e", "PYTHONDONTWRITEBYTECODE=1",
@@ -139,10 +140,26 @@ class TaskResult:
 
 
 def _safe_relative(path: str) -> PurePosixPath:
+    """Accept only a plain relative path written with forward slashes.
+
+    Backslashes and colons are refused as well. Windows treats a backslash as a separator and a
+    drive letter as an absolute root, so a path that passes a POSIX-only check can still escape
+    the folder once it is joined on the host.
+    """
+    if not path or "\\" in path or ":" in path:
+        raise ValueError(f"unsafe path: {path}")
     candidate = PurePosixPath(path)
-    if candidate.is_absolute() or ".." in candidate.parts or not candidate.parts:
+    if candidate.is_absolute() or any(part in ("..", ".") for part in candidate.parts) or not candidate.parts:
         raise ValueError(f"unsafe path: {path}")
     return candidate
+
+
+def _join_inside(base: Path, path: str) -> Path:
+    """Join a generated file path onto base, and refuse any result that resolves outside base."""
+    target = base.joinpath(*_safe_relative(path).parts)
+    if not target.resolve().is_relative_to(base.resolve()):
+        raise ValueError(f"unsafe path: {path}")
+    return target
 
 
 def _materialise(workdir: Path, solution: dict[str, str], hidden: dict[str, str]) -> None:
@@ -151,7 +168,7 @@ def _materialise(workdir: Path, solution: dict[str, str], hidden: dict[str, str]
         base.mkdir(parents=True, exist_ok=True)
         (base / "__init__.py").write_text("", encoding="utf-8")
         for path, content in files.items():
-            target = base / _safe_relative(path).as_posix()
+            target = _join_inside(base, path)
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(content, encoding="utf-8")
 

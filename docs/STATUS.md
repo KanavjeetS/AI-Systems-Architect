@@ -11,7 +11,7 @@ tested, what is blocked on a decision or a credential, and what is not started. 
   is spent. Unit tests cover pass on round 1, repair, max rounds, budget, no reply, unsafe paths,
   and what a passing round keeps.
 - **Sandbox** (Docker). Each run has no network, a read-only root and a read-only `/work`, a
-  512 MB memory limit, a 128-process limit, and uid 65534. The live tests check:
+  512 MB memory limit, a 128-process limit, uid 65534, and no Linux capabilities. The live tests check:
   - no outbound connection;
   - a host variable named like a secret is not visible inside the container;
   - the root filesystem and `/work` are read-only;
@@ -25,12 +25,20 @@ tested, what is blocked on a decision or a credential, and what is not started. 
   round 2 is correct. In a real container round 1 fails and round 2 passes. The approved change then
   lands on a local branch of a copy of the sample repo.
 - **Task validator** (`harness/validate.py`) and draft task sets (`evals/tasks/`). The drafts are
-  assistant-written and do not count as the owner's tasks.
+  assistant-written and do not count as the owner's tasks. The validator also refuses credential
+  shapes in prompts and test files, and it never echoes the value it finds.
+- **Path checks on generated file names** (`harness/core.py`). Backslashes, drive letters and `..`
+  are refused, and each host-side write must land inside its folder. Before 2026-11-30 the Windows
+  forms passed the check and could write outside the folder. That was found and fixed, and
+  `tests/test_paths.py` covers it.
+- **Threat model** in [THREAT_MODEL.md](THREAT_MODEL.md). It has twelve threats, each with its
+  control, its evidence and its gap.
 
 ## Test status
 
-`python -m unittest discover -s tests` runs 30 tests. Without Docker, 27 pass and 3 are skipped
-(the live tests). With `HARNESS_DOCKER=1` all 30 pass. The live run was on 2026-11-30 against a
+`python -m unittest discover -s tests` runs 39 tests. Without Docker, 36 pass and 3 are skipped
+(the live tests). With `HARNESS_DOCKER=1` all 39 pass, including the live probes, the network
+block and the sample repo in a real container. The live run was on 2026-11-30 against a
 Docker engine version 29.6.1.
 
 ## Results on disk
@@ -61,8 +69,8 @@ Docker engine version 29.6.1.
 
 - Job queue with resumable runs, a trace of model and tool calls, pluggable models.
 - Postgres for runs, Redis for the queue, a production deployment.
-- A written threat model. The current measurements cover the sandbox and the mocked attack checks
-  only. No model has tried to escape the sandbox.
+- Measured escape rates. The threat model is written, but its T9 row is still unmeasured: the
+  sandbox and the mocked attack checks are tested, and no model has tried to escape the sandbox.
 
 ## Defects in the earlier product, not fixed here
 
