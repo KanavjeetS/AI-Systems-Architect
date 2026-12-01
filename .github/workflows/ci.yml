@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  harness:
+    name: Harness tests, sandbox probes and evidence checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unit tests (no Docker)
+        run: python -m unittest discover -s tests -v
+
+      - name: Build the pinned sandbox image
+        run: docker build -t spec-to-pr-sandbox:py312 sandbox
+
+      - name: Tests including the live sandbox probes and the sample repo in a container
+        env:
+          HARNESS_DOCKER: "1"
+        run: python -m unittest discover -s tests -v
+
+      - name: Re-run the harness controls and compare with committed results
+        run: python evals/run_controls.py --check
+
+      - name: README results match the committed evidence
+        run: python evals/render_readme.py --check

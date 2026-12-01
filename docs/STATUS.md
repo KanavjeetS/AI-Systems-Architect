@@ -1,6 +1,6 @@
 # spec-to-pr-agent: status
 
-Status as of 2026-11-30. **The enhancement is not complete.** This file lists what is built and
+Status as of 2026-12-01. **The enhancement is not complete.** This file lists what is built and
 tested, what is blocked on a decision or a credential, and what is not started. The design is in
 [design.md](design.md). The gap list is section 4 of the upgrade report.
 
@@ -11,7 +11,9 @@ tested, what is blocked on a decision or a credential, and what is not started. 
   is spent. Unit tests cover pass on round 1, repair, max rounds, budget, no reply, unsafe paths,
   and what a passing round keeps.
 - **Sandbox** (Docker). Each run has no network, a read-only root and a read-only `/work`, a
-  512 MB memory limit, a 128-process limit, uid 65534, and no Linux capabilities. The live tests check:
+  512 MB memory limit, a 128-process limit, uid 65534, and no Linux capabilities. The image is
+  `spec-to-pr-sandbox:py312`, built from [`sandbox/Dockerfile`](../sandbox/Dockerfile) with its base
+  pinned by digest; it no longer depends on an image from another repository. The live tests check:
   - no outbound connection;
   - a host variable named like a secret is not visible inside the container;
   - the root filesystem and `/work` are read-only;
@@ -33,13 +35,18 @@ tested, what is blocked on a decision or a credential, and what is not started. 
   `tests/test_paths.py` covers it.
 - **Threat model** in [THREAT_MODEL.md](THREAT_MODEL.md). It has twelve threats, each with its
   control, its evidence and its gap.
+- **Reproducible controls** (`evals/run_controls.py --check`). Re-runs the four control task sets
+  in Docker and compares solved counts, per-task outcomes and settings with the committed files.
+  All four reproduced on 2026-12-01 on the pinned sandbox image.
+- **CI** (`.github/workflows/ci.yml`). On every push: unit tests, the live Docker tests on the
+  pinned image, the controls check and the README results check.
 
 ## Test status
 
 `python -m unittest discover -s tests` runs 40 tests. Without Docker, 36 pass and 4 are skipped
 (the live tests). With `HARNESS_DOCKER=1` all 40 pass, including the live probes, the network
-block, the timeout kill and the sample repo in a real container. The live run was on 2026-11-30 against a
-Docker engine version 29.6.1.
+block, the timeout kill and the sample repo in a real container. The live runs were on 2026-11-30 and again on 2026-12-01 (the second on the pinned
+sandbox image) against a Docker engine version 29.6.1.
 
 ## Results on disk
 

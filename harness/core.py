@@ -15,7 +15,9 @@ from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 from typing import Protocol
 
-DEFAULT_IMAGE = "fde-service-template-api:latest"  # local image, Python 3.12, no download needed
+# Built from sandbox/Dockerfile (python:3.12-slim pinned by digest). Build it before running the
+# sandbox: docker build -t spec-to-pr-sandbox:py312 sandbox
+DEFAULT_IMAGE = "spec-to-pr-sandbox:py312"
 
 
 @dataclass(frozen=True)
