@@ -1,0 +1,6 @@
+# Output of `make quickstart` (stdout only) from a fresh clone of this branch, 2026-12-21, Python 3.12.3
+$ uv run python scripts/quickstart_demo.py
+synapse-x-repo tools: read_dependency_manifest, component_inventory, check_design_doc_file
+components: [[".", "node", "synapse-x-monorepo"], [".", "python", "synapse-x"], ["synapse-x-frontend", "node", "synapse-x"]]
+languages: {"Python": 40, "TypeScript": 18, "HTML": 2}
+docs/ARCHITECTURE.md: score 93/100, verdict ready-for-review, missing []

@@ -14,14 +14,17 @@ export interface BackendLogEntry {
   data?: Record<string, unknown>;
 }
 
+export interface MCPToolInfo {
+  name: string;
+  description: string;
+}
+
+/** One of the MCP servers shipped by the Python package (run over stdio by an MCP client). */
 export interface MCPServerInfo {
   name: string;
-  status: string;
-  description: string;
-  capabilities: string[];
-  icon: string;
-  invocations: number;
-  last_used: string | null;
+  command: string;
+  transport: string;
+  tools: MCPToolInfo[];
 }
 
 export interface PipelineResponse {
@@ -33,9 +36,9 @@ export interface PipelineResponse {
     "2_dev_agent": Record<string, any>;
     "3_devops_agent": Record<string, any>;
     "4_doctor_healing": Record<string, any>;
-    "5_github_push": Record<string, any>;
   };
-  mcp_activity: string[];
+  /** Generated project files (path -> content); nothing is written or pushed by the backend. */
+  files: Record<string, string>;
   logs: BackendLogEntry[];
   metadata: Record<string, any>;
 }
@@ -51,10 +54,10 @@ export async function runPipeline(prompt: string): Promise<PipelineResponse> {
   return res.json();
 }
 
-/** Fetch live MCP server registry */
-export async function fetchMCPStatus(): Promise<Record<string, MCPServerInfo>> {
-  const res = await fetch(`${API_BASE_URL}/mcp/status`);
-  if (!res.ok) throw new Error(`MCP status failed: HTTP ${res.status}`);
+/** List the MCP servers and their tools */
+export async function fetchMCPServers(): Promise<MCPServerInfo[]> {
+  const res = await fetch(`${API_BASE_URL}/mcp/servers`);
+  if (!res.ok) throw new Error(`MCP server list failed: HTTP ${res.status}`);
   return res.json();
 }
 

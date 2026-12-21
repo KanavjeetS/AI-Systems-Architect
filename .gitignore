@@ -41,4 +41,13 @@ yarn-error.log
 # Project specific
 tmp/
 .DS_Store
-media/  # Manim output
+# Manim output
+media/
+
+# Tooling
+.coverage
+coverage.xml
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/

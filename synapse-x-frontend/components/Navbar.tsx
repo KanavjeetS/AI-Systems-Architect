@@ -33,7 +33,7 @@ const Navbar: React.FC<NavbarProps> = ({ demoMode, setDemoMode }) => {
         </div>
         <div className="flex items-center gap-2 text-slate-400 group cursor-default">
           <Activity className="w-4 h-4 group-hover:text-[#00FFFF] transition-colors" />
-          <span className="text-xs font-orbitron tracking-widest">MODEL: GEMINI 3 FLASH</span>
+          <span className="text-xs font-orbitron tracking-widest">PLANNER: RULE-BASED · LLM OPTIONAL</span>
         </div>
       </div>
 

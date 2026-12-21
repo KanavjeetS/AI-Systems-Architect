@@ -1,1 +1,0 @@
-# SYNAPSE-X Orchestration Layer

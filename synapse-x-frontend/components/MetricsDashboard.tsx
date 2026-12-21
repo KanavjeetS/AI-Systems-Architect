@@ -4,7 +4,7 @@ import { XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, A
 
 interface MetricsDashboardProps {
   duration?: number;
-  mcpCount?: number;
+  fileCount?: number;
 }
 
 const data = [
@@ -17,7 +17,7 @@ const data = [
   { time: '10:30', exec: 92, latency: 42, tasks: 95 },
 ];
 
-const MetricsDashboard: React.FC<MetricsDashboardProps> = ({ duration = 0, mcpCount = 0 }) => {
+const MetricsDashboard: React.FC<MetricsDashboardProps> = ({ duration = 0, fileCount = 0 }) => {
   return (
     <div className="glass animated-border rounded-2xl p-6 relative flex flex-col gap-4 flex-grow bg-black/95">
       <div className="star-layer"></div>
@@ -79,8 +79,8 @@ const MetricsDashboard: React.FC<MetricsDashboardProps> = ({ duration = 0, mcpCo
           <div className="text-xs font-mono text-[#00FF52]">{duration > 0 ? `${duration.toFixed(1)}s` : '—'}</div>
         </div>
         <div className="bg-black/60 border border-white/5 rounded-lg p-2 group hover:border-[#00AEFF]/30 transition-all">
-          <div className="text-[8px] text-slate-500 font-orbitron uppercase">MCP Calls</div>
-          <div className="text-xs font-mono text-[#00AEFF]">{mcpCount || '—'}</div>
+          <div className="text-[8px] text-slate-500 font-orbitron uppercase">Files</div>
+          <div className="text-xs font-mono text-[#00AEFF]">{fileCount || '—'}</div>
         </div>
         <div className="bg-black/60 border border-white/5 rounded-lg p-2 group hover:border-[#A855F7]/30 transition-all">
           <div className="text-[8px] text-slate-500 font-orbitron uppercase">Entropy</div>

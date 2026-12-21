@@ -2,7 +2,6 @@
 import React from 'react';
 import { 
   Zap, 
-  Terminal, 
   ShieldAlert, 
   Cpu, 
   Activity, 
@@ -10,9 +9,7 @@ import {
   Globe, 
   Server,
   Microscope,
-  Github,
-  MonitorCheck,
-  Workflow
+  MonitorCheck
 } from 'lucide-react';
 
 export const SYSTEM_MODULES = [
@@ -43,10 +40,4 @@ export const EXAMPLE_PROMPTS = [
   "Deploy microservices trading system with low-latency Redis cache",
   "Architect a distributed ETL pipeline with AWS Lambda and Snowflake",
   "Generate a secure multi-tenant CRM dashboard with React and Supabase"
-];
-
-export const MCP_SERVICES = [
-  { id: 'git', name: 'Git MCP', status: 'CONNECTED', icon: <Github className="w-4 h-4" /> },
-  { id: 'logs', name: 'Logs MCP', status: 'ACTIVE', icon: <Terminal className="w-4 h-4" /> },
-  { id: 'deploy', name: 'Deployment MCP', status: 'RUNNING', icon: <Workflow className="w-4 h-4" /> }
 ];
