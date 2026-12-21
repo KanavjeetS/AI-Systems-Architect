@@ -36,7 +36,7 @@ jobs:
         run: uv run pytest --cov --cov-report=term --cov-report=xml
       - name: requirements.txt matches uv.lock
         run: |
-          uv export --no-dev --no-hashes --no-emit-project --format requirements-txt -q -o /tmp/requirements.txt
+          uv export --no-dev --no-hashes --no-header --no-emit-project --format requirements-txt -q -o /tmp/requirements.txt
           diff -u requirements.txt /tmp/requirements.txt
 
   audit:

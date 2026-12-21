@@ -26,7 +26,7 @@ api:  ## Run the HTTP API + dashboard on http://127.0.0.1:8000
 	uv run uvicorn synapse_x.api:app --reload
 
 requirements:  ## Regenerate requirements.txt (used by the Vercel deployment) from uv.lock
-	uv export --no-dev --no-hashes --no-emit-project --format requirements-txt -q -o requirements.txt
+	uv export --no-dev --no-hashes --no-header --no-emit-project --format requirements-txt -q -o requirements.txt
 
 frontend:
 	cd synapse-x-frontend && npm ci && npm run dev
