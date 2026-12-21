@@ -41,14 +41,6 @@ export interface DeploymentUnit {
   latency: number;
 }
 
-export interface MCPService {
-  name: string;
-  status: 'CONNECTED' | 'ACTIVE' | 'RUNNING' | 'OFFLINE';
-  id: string;
-  icon?: React.ReactNode;
-  invocations?: number;
-}
-
 export interface DoctorData {
   issues_detected: Array<{ id: string; severity: string; description: string }>;
   healed_code: string;

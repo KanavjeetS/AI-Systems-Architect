@@ -6,6 +6,6 @@
     "vercel-build": "cd synapse-x-frontend && npm ci && npm run build"
   },
   "engines": {
-    "node": "20.x"
+    "node": "22.x"
   }
 }

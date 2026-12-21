@@ -1,20 +1,19 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# SYNAPSE-X dashboard (React + Vite)
 
-# Run and deploy your AI Studio app
+A visual front end for the SYNAPSE-X API in the repository root. It sends a prompt to
+`POST /build`, animates the plan → scaffold → audit stages, and lists the MCP servers from
+`GET /mcp/servers`. It needs no API keys; any LLM use happens on the backend.
 
-This contains everything you need to run your app locally.
+```bash
+# terminal 1, repository root
+make api            # FastAPI on http://127.0.0.1:8000
 
-View your app in AI Studio: https://ai.studio/apps/drive/12u13LWzW-WCeC2ksG70rJrNKYZq3CYVe
+# terminal 2
+npm ci
+npm run dev         # http://localhost:3000
+```
 
-## Run Locally
+In development the app calls `http://127.0.0.1:8000`; in production builds it calls
+`/api` (see `vercel.json` and `api/index.py` in the repository root).
 
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Checks: `npx tsc --noEmit` and `npm run build` (both run in CI).

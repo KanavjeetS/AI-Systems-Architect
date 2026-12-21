@@ -1,15 +1,13 @@
-import os
-import sys
+"""Vercel entry point: serves the SYNAPSE-X API under /api (the React dashboard calls /api/...)."""
 
-# Add project root to sys.path
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 from fastapi import FastAPI
-from main import app as synapse_app
 
-# Create a root app to handle the /api prefix
-app = FastAPI()
+from synapse_x.api import app as synapse_app
 
-# Mount the main Synapse app under /api
-# This ensures that requests to /api/build are routed to synapse_app /build
+app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 app.mount("/api", synapse_app)

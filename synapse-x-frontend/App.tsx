@@ -24,7 +24,7 @@ function App() {
   const [history, setHistory] = useState<string[]>([]);
   const [doctorData, setDoctorData] = useState<DoctorData | null>(null);
   const [devopsData, setDevopsData] = useState<DevOpsData | null>(null);
-  const [mcpActivity, setMcpActivity] = useState<string[]>([]);
+  const [fileCount, setFileCount] = useState(0);
   const [pipelineDuration, setPipelineDuration] = useState(0);
 
   const addLog = useCallback((source: LogEntry['source'], message: string, level: LogEntry['level'] = 'INFO') => {
@@ -49,7 +49,7 @@ function App() {
     setLogs([]);
     setDoctorData(null);
     setDevopsData(null);
-    setMcpActivity([]);
+    setFileCount(0);
     setPipelineDuration(0);
     addLog('SYSTEM', 'Simulation reset. Awaiting neural seed.', 'INFO');
   };
@@ -60,7 +60,7 @@ function App() {
     setHistory(prev => [prompt, ...prev].slice(0, 5));
     setDoctorData(null);
     setDevopsData(null);
-    setMcpActivity([]);
+    setFileCount(0);
 
     // ── Stage 1: Seed received ──
     setStatus(SystemStatus.ANALYZING);
@@ -83,7 +83,7 @@ function App() {
 
       // ── Map backend response to UI state ──
       setPipelineDuration(result.duration_seconds);
-      setMcpActivity(result.mcp_activity || []);
+      setFileCount(Object.keys(result.files || {}).length);
 
       // Parent done
       updateNode('parent', { status: 'DONE' });
@@ -132,18 +132,7 @@ function App() {
       updateNode('doctor', { status: 'DONE' });
       setProgress(90);
 
-      // ── MCP activity logs ──
-      if (result.mcp_activity) {
-        result.mcp_activity.forEach((act: string) => {
-          addLog('MCP', act, 'INFO');
-        });
-      }
-
-      // ── Stage 5: GitHub push ──
-      const gh = result.stages['5_github_push'];
-      if (gh?.push?.commit?.sha) {
-        addLog('MCP', `Git MCP: code pushed → ${gh.push.commit.sha}`, 'SUCCESS');
-      }
+      addLog('SYSTEM', `${Object.keys(result.files || {}).length} files generated (returned in the response; nothing is pushed).`, 'INFO');
 
       setProgress(100);
       setStatus(SystemStatus.COMPLETE);
@@ -199,7 +188,7 @@ function App() {
             </div>
             <div className="lg:col-span-4 flex flex-col gap-6">
               <ExecutionPipeline status={status} progress={progress} />
-              <MetricsDashboard duration={pipelineDuration} mcpCount={mcpActivity.length} />
+              <MetricsDashboard duration={pipelineDuration} fileCount={fileCount} />
               <MCPPanel />
             </div>
             <div className="lg:col-span-4 h-[550px]">
@@ -228,7 +217,6 @@ function mapAgentSource(agent: string): LogEntry['source'] {
   if (a.includes('parent')) return 'PARENT';
   if (a.includes('dev') || a.includes('child')) return 'CHILD';
   if (a.includes('doctor')) return 'DOCTOR';
-  if (a.includes('mcp') || a.includes('git') || a.includes('log') || a.includes('heal') || a.includes('deploy')) return 'MCP';
   return 'SYSTEM';
 }
 

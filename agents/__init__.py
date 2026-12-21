@@ -1,1 +1,0 @@
-# SYNAPSE-X Agent Layer
