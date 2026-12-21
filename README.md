@@ -91,11 +91,13 @@ import anyio
 from mcp import Client
 from mcp.client.stdio import StdioServerParameters
 
+
 async def main() -> None:
     server = StdioServerParameters(command="synapse-x-repo-mcp", args=["--root", "."])
     async with Client(server) as client:
         result = await client.call_tool("read_dependency_manifest", {"path": "."})
         print(result.structured_content)
+
 
 anyio.run(main)
 ```
