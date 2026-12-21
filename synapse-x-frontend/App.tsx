@@ -24,7 +24,7 @@ function App() {
   const [history, setHistory] = useState<string[]>([]);
   const [doctorData, setDoctorData] = useState<DoctorData | null>(null);
   const [devopsData, setDevopsData] = useState<DevOpsData | null>(null);
-  const [fileCount, setFileCount] = useState(0);
+  const [files, setFiles] = useState<Record<string, string>>({});
   const [pipelineDuration, setPipelineDuration] = useState(0);
 
   const addLog = useCallback((source: LogEntry['source'], message: string, level: LogEntry['level'] = 'INFO') => {
@@ -49,7 +49,7 @@ function App() {
     setLogs([]);
     setDoctorData(null);
     setDevopsData(null);
-    setFileCount(0);
+    setFiles({});
     setPipelineDuration(0);
     addLog('SYSTEM', 'Simulation reset. Awaiting neural seed.', 'INFO');
   };
@@ -60,7 +60,7 @@ function App() {
     setHistory(prev => [prompt, ...prev].slice(0, 5));
     setDoctorData(null);
     setDevopsData(null);
-    setFileCount(0);
+    setFiles({});
 
     // ── Stage 1: Seed received ──
     setStatus(SystemStatus.ANALYZING);
@@ -83,7 +83,7 @@ function App() {
 
       // ── Map backend response to UI state ──
       setPipelineDuration(result.duration_seconds);
-      setFileCount(Object.keys(result.files || {}).length);
+      setFiles(result.files || {});
 
       // Parent done
       updateNode('parent', { status: 'DONE' });
@@ -188,7 +188,12 @@ function App() {
             </div>
             <div className="lg:col-span-4 flex flex-col gap-6">
               <ExecutionPipeline status={status} progress={progress} />
-              <MetricsDashboard duration={pipelineDuration} fileCount={fileCount} />
+              <MetricsDashboard
+                duration={pipelineDuration}
+                files={files}
+                issuesFound={doctorData?.stats?.issues_found ?? 0}
+                issuesFixed={doctorData?.stats?.issues_healed ?? 0}
+              />
               <MCPPanel />
             </div>
             <div className="lg:col-span-4 h-[550px]">
